@@ -26,6 +26,7 @@ class App : Application() {
         Seen.init(this)
         Seen.backfill()
         Presence.init(this)
+        Outro.init(this)
         Downloads.init(this)
     }
 }

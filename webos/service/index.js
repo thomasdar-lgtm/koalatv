@@ -137,7 +137,30 @@ var MKV = { SEGMENT: 0x18538067, SEEKHEAD: 0x114D9B74, SEEK: 0x4DBB, SEEKID: 0x5
   NUM: 0xD7, UID: 0x73C5, TYPE: 0x83, LANG: 0x22B59C, BCP47: 0x22B59D, NAME: 0x536E, CODEC: 0x86, FORCED: 0x55AA, DEFAULT: 0x88,
   TAGS: 0x1254C367, TAG: 0x7373, TARGETS: 0x63C0, TAGTRACK: 0x63C5, SIMPLE: 0x67C8, TAGNAME: 0x45A3, TAGSTR: 0x4487,
   CUES: 0x1C53BB6B, CUEPOINT: 0xBB, CUEPOS: 0xB7, CUETRACK: 0xF7, CUETIME: 0xB3, CUECLUSTER: 0xF1, CUEREL: 0xF0, CUEDUR: 0xB2,
-  BLOCKGROUP: 0xA0, BLOCK: 0xA1, SIMPLEBLOCK: 0xA3, BLOCKDUR: 0x9B };
+  BLOCKGROUP: 0xA0, BLOCK: 0xA1, SIMPLEBLOCK: 0xA3, BLOCKDUR: 0x9B,
+  CHAPTERS: 0x1043A770, EDITION: 0x45B9, ATOM: 0xB6, CHAPSTART: 0x91, CHAPDISPLAY: 0x80, CHAPSTRING: 0x85, CHAPHIDDEN: 0x98 };
+
+/* Chapitres (souvent « Générique », « Credits »…) : [{ t: début en secondes, n: nom }] */
+function parseChapters(buf, a, b) {
+  var out = [];
+  function atom(s, e) {
+    var c = { t: -1, n: '', hidden: false };
+    each(buf, s, e, function (id, cs, ce) {
+      if (id === MKV.CHAPSTART) c.t = uint(buf, cs, ce) / 1e9;
+      else if (id === MKV.CHAPHIDDEN) c.hidden = uint(buf, cs, ce) === 1;
+      else if (id === MKV.CHAPDISPLAY && !c.n) each(buf, cs, ce, function (k, ks, ke) { if (k === MKV.CHAPSTRING) c.n = txt(buf, ks, ke); });
+      else if (id === MKV.ATOM) atom(cs, ce);
+    });
+    if (c.t >= 0 && !c.hidden) out.push({ t: Math.round(c.t * 10) / 10, n: c.n.substr(0, 60) });
+  }
+  each(buf, a, b, function (id, s, e) {
+    if (id !== MKV.EDITION) return;
+    each(buf, s, e, function (k, ks, ke) { if (k === MKV.ATOM) atom(ks, ke); });
+    return out.length > 0; // première édition seulement
+  });
+  out.sort(function (x, y) { return x.t - y.t; });
+  return out;
+}
 
 /* Sous-titres affichés par l'appli : pistes courtes seulement (forcés), lues réplique par réplique avant la lecture */
 var SMALL_TRACK = 80;
@@ -213,6 +236,8 @@ function readHeader(buf) {
       each(buf, s, s + sz.val, function (k, ks, ke) { if (k === MKV.SCALE) scale = uint(buf, ks, ke); else if (k === MKV.DURATION) rawDur = flt(buf, ks, ke); });
     } else if (id.val === MKV.TRACKS) {
       h.tracks = parseTracks(buf, s, s + sz.val);
+    } else if (id.val === MKV.CHAPTERS) {
+      h.chap = parseChapters(buf, s, s + sz.val);
     }
     if (sz.unknown) break;
     pos = s + sz.val;
@@ -322,7 +347,7 @@ service.register('probe', function (message) {
     clearTimeout(timer);
     try { if (req) req.abort(); } catch (e) { /* déjà fermé */ }
     if (err && !head) message.respond({ returnValue: false, errorText: err.message });
-    else message.respond({ returnValue: true, tracks: tracks || (head ? head.tracks : []), dur: head ? head.dur : 0, redir: redir });
+    else message.respond({ returnValue: true, tracks: tracks || (head ? head.tracks : []), dur: head ? head.dur : 0, chap: head && head.chap || [], redir: redir });
   }
   /* Téléchargement d'une plage d'octets ; onData(tampon, fini) renvoie true pour arrêter */
   function range(u, from, len, redirects, onData) {
@@ -431,7 +456,7 @@ service.register('probe', function (message) {
   });
 });
 
-module.exports = { findTracks: findTracks, readHeader: readHeader, readTags: readTags, readCues: readCues, readEvent: readEvent };
+module.exports = { findTracks: findTracks, readHeader: readHeader, parseChapters: parseChapters, readTags: readTags, readCues: readCues, readEvent: readEvent };
 
 /*
  * Test de faisabilité du téléchargement sur la TV : où l'appli peut écrire, combien de place,

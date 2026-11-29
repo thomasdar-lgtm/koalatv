@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.21.1';
+  var VERSION = '1.21.2';
   var SERVICE = 'luna://com.koala.tv.service/fetch';
 
   var K = {
@@ -65,10 +65,50 @@
 
   var P = {
     server: load('server', ''), user: load('user', ''), pass: load('pass', ''), exp: load('exp', ''),
-    live: load('live', 'm3u8'), favs: load('favs', {}), pos: load('pos', {}), hist: load('hist', []), tzoff: load('tzoff', null)
+    live: load('live', 'm3u8'), favs: load('favs', {}), pos: load('pos', {}), hist: load('hist', []), tzoff: load('tzoff', null),
+    outro: load('outro', {}) // série → durée du générique de fin apprise (secondes avant la fin)
   };
   function setP(k, v) { P[k] = v; save(k, v); }
   function loggedIn() { return !!(P.server && P.user && P.pass); }
+
+  /*
+   * Générique de fin : repéré par les chapitres du fichier, sinon appris série par série
+   * (on passe à l'épisode suivant à la main pendant le générique). Partagé entre les appareils du compte (o/<série>).
+   */
+  var Outro = {
+    RE: /g[ée]n[ée]rique|cr[ée]dits?\b|credits|outro|ending|end ?titles|fin\b/i,
+    fromChapters: function (chap, dur) {
+      if (!chap || !chap.length || !(dur > 0)) return 0;
+      for (var i = chap.length - 1; i >= 0; i--) if (this.RE.test(chap[i].n) && chap[i].t > dur * 0.6 && dur - chap[i].t <= 900) return chap[i].t;
+      return 0;
+    },
+    learned: function (sid) { var o = sid && P.outro[sid]; return o && o.s > 0 ? o.s : 0; },
+    learn: function (sid, left) {
+      if (!sid) return;
+      var s = Math.round(left), o = P.outro[sid];
+      // moyenne avec la valeur précédente si elle est proche (même générique), sinon la nouvelle
+      if (o && Math.abs(o.s - s) <= 30) s = Math.round((o.s + s) / 2);
+      P.outro[sid] = { s: s, at: Date.now() };
+      save('outro', P.outro);
+      if (Sync.enabled()) Sync.put('o/' + sid, P.outro[sid]);
+      Dbg.log('générique appris', { série: sid, s: s });
+    },
+    set: function (sid, left) {
+      var s = Math.round(left), o = P.outro[sid];
+      if (o && Math.abs(o.s - s) <= 5) return;
+      P.outro[sid] = { s: s, at: Date.now() };
+      save('outro', P.outro);
+      if (Sync.enabled()) Sync.put('o/' + sid, P.outro[sid]);
+    },
+    pull: function (sid) {
+      if (!sid || !Sync.enabled()) return;
+      getJson(Sync.url('o/' + sid), function (err, r) {
+        if (err || !r || !(r.s > 0)) return;
+        var o = P.outro[sid];
+        if (!o || (r.at || 0) > (o.at || 0)) { P.outro[sid] = { s: r.s, at: r.at || 0 }; save('outro', P.outro); }
+      });
+    }
+  };
 
   /* Films et épisodes commencés, du plus récent au plus ancien (rangée « Reprendre ») */
   var Hist = {
@@ -865,7 +905,8 @@
           if (i >= 0) bridges.splice(i, 1);
           try { m = JSON.parse(raw); } catch (e) { /* ignoré */ }
           if (!m || m.returnValue === false) { Dbg.log('pistes : erreur', m && m.errorText); return fin(null); }
-          var out = { audio: [], text: [], dur: +m.dur || 0 }, k, t;
+          var out = { audio: [], text: [], dur: +m.dur || 0, chap: m.chap || [] }, k, t;
+          if (out.chap.length) Dbg.log('chapitres', out.chap.map(function (c) { return Math.round(c.t) + ':' + c.n; }));
           Dbg.log('redirection du serveur', m.redir || 'aucune');
           for (k = 0; k < (m.tracks || []).length; k++) {
             t = m.tracks[k];
@@ -3711,22 +3752,36 @@
       $('pl-det').textContent = det;
       cls(box, 'on', waited >= 1);
     },
-    /* Encart « Épisode suivant » dans les 15 dernières secondes ; OK lance tout de suite, Retour annule */
+    /*
+     * Encart « Épisode suivant » : au début du générique (chapitre du fichier, sinon durée apprise pour la série),
+     * puis l'épisode suivant 10 s plus tard ; sans repère, dans les 15 dernières secondes. OK lance tout de suite, Retour annule.
+     */
+    outroLeft: function () {
+      var v = this.v, it = this.cur();
+      if (this.credits > 0 && v.duration > this.credits) return v.duration - this.credits;
+      return Outro.learned(it.sid) || 15;
+    },
     checkNext: function () {
       var v = this.v, dur = v.duration, left = dur - v.currentTime;
       if (this.nextOff || this.i >= this.list.length - 1 || !(dur > 60) || !isFinite(dur)) return;
-      if (left <= 15 && left > 0) {
+      var from = this.outroLeft();
+      if (left <= from && left > 0) {
         if (!this.nextOn) {
           var nx = this.list[this.i + 1];
           $('pn-title').textContent = nx.title;
           this.nextOn = true;
+          // générique repéré : 10 s pour annuler, puis la suite (au plus tard à la fin)
+          this.nextAt = from > 15 ? Date.now() + Math.min(10000, left * 1000) : 0;
           cls($('p-next'), 'on', true);
         }
-        $('pn-left').textContent = 'dans ' + Math.max(1, Math.ceil(left)) + ' s';
+        var s = this.nextAt ? (this.nextAt - Date.now()) / 1000 : left;
+        if (this.nextAt && s <= 0) { this.next(); return; }
+        $('pn-left').textContent = 'dans ' + Math.max(1, Math.ceil(s)) + ' s';
       }
     },
     hideNext: function (cancelled) {
       this.nextOn = false;
+      this.nextAt = 0;
       this.nextOff = !!cancelled;
       cls($('p-next'), 'on', false);
     },
@@ -3737,6 +3792,9 @@
     /* Épisode précédent / suivant choisi à la main : la progression de l'épisode en cours est gardée */
     goTo: function (i) {
       if (i < 0 || i >= this.list.length || i === this.i) return;
+      // passage à la main pendant le générique : on retient sa durée pour cette série
+      var v = this.v, left = v.duration - v.currentTime;
+      if (i === this.i + 1 && !this.credits && v.duration > 600 && left >= 20 && left <= 600) Outro.learn(this.cur().sid, left);
       this.saveProgress();
       this.stopVideo();
       this.i = i;
@@ -3803,6 +3861,7 @@
       this.retries = 0;
       this.lastPos = 0;
       this.hideNext(false);
+      if (it.sid) Outro.pull(it.sid);
       if (this.forcedStart >= 0) {
         var at = this.forcedStart;
         this.forcedStart = -1;
@@ -3830,6 +3889,7 @@
       this.startAt = at || 0;
       this.lastPos = at || 0;
       this.loadedAt = Date.now();
+      this.credits = 0;
       this.stuck = 0;
       this.lastT = -1;
       spinner(true);
@@ -3839,6 +3899,9 @@
       // liste des pistes lue dans le fichier avant la lecture (l'abonnement n'autorise qu'une connexion)
       Tracks.probe(url, function (probed) {
         if (token !== self.loadToken || self.cur() !== it) return;
+        self.credits = Outro.fromChapters(probed && probed.chap, probed && probed.dur);
+        // durée du générique trouvée dans le fichier : partagée avec les autres appareils (ils ne lisent pas les chapitres)
+        if (self.credits && it.sid) Outro.set(it.sid, probed.dur - self.credits);
         Tracks.reset(v, probed);
         v.setAttribute('src', url);
         v.load();

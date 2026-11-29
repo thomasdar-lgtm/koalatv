@@ -177,10 +177,11 @@ class PlayerActivity : BaseActivity() {
     }
     private val zapRunnable = Runnable { playCurrent(askResume = false) }
 
-    // ---------- Encart « Épisode suivant » (15 dernières secondes) ----------
+    // ---------- Encart « Épisode suivant » : au début du générique (durée apprise pour la série), sinon 15 dernières secondes ----------
     private lateinit var nextCard: View
     private var nextOn = false
     private var nextOff = false
+    private var nextAt = 0L
     private val nextTick = object : Runnable {
         override fun run() {
             checkNext()
@@ -194,20 +195,26 @@ class PlayerActivity : BaseActivity() {
         val dur = p.duration
         if (dur <= 60_000) return
         val left = dur - p.currentPosition
-        if (left in 1..15_000) {
+        val from = maxOf(15, Outro.learned(current.seriesId)) * 1000L
+        if (left in 1..from) {
             if (!nextOn) {
                 nextOn = true
+                // générique repéré : 10 s pour annuler, puis la suite (au plus tard à la fin)
+                nextAt = if (from > 15_000) SystemClock.elapsedRealtime() + minOf(10_000L, left) else 0L
                 findViewById<TextView>(R.id.tv_next_title).text = items[index + 1].title
                 nextCard.visibility = View.VISIBLE
                 pv.hideController()
                 findViewById<View>(R.id.btn_next_go).requestFocus()
             }
-            findViewById<TextView>(R.id.tv_next_label).text = "Épisode suivant dans ${((left + 999) / 1000)} s"
+            val ms = if (nextAt > 0) nextAt - SystemClock.elapsedRealtime() else left
+            if (nextAt > 0 && ms <= 0) { next(); return }
+            findViewById<TextView>(R.id.tv_next_label).text = "Épisode suivant dans ${((maxOf(ms, 1) + 999) / 1000)} s"
         }
     }
 
     private fun hideNext(cancelled: Boolean) {
         nextOn = false
+        nextAt = 0L
         nextOff = cancelled
         if (::nextCard.isInitialized) nextCard.visibility = View.GONE
     }
@@ -423,6 +430,11 @@ class PlayerActivity : BaseActivity() {
     private fun goEpisode(d: Int) {
         val i = index + d
         if (current.live || i !in items.indices) return
+        // passage à la main pendant le générique : on retient sa durée pour cette série
+        player?.let { p ->
+            val left = p.duration - p.currentPosition
+            if (d == 1 && p.duration > 600_000 && left in 20_000..600_000) Outro.learn(current.seriesId, left / 1000)
+        }
         saveProgress()
         index = i
         Playback.index = i
@@ -468,6 +480,7 @@ class PlayerActivity : BaseActivity() {
         langsApplied = false
         applyLangs(p)
         val item = current
+        if (item.seriesId.isNotEmpty()) Lists.scope.launch { Outro.pull(item.seriesId) }
         tvStatus.visibility = View.GONE
         // téléchargé : fichier local ; en cours de téléchargement : lecture du fichier qui se remplit
         val dl = Downloads.get(item.resumeKey)?.takeIf { !item.live && it.state != Downloads.State.FAILED }

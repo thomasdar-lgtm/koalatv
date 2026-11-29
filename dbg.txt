@@ -1,0 +1,211 @@
+===== lgmwz5ji5m 1.21.0 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+16:44:29 reprendre : série {"sn":"|FR-4K DV| The Last of Us (2023)","ep":"|FR-4K DV| The Last of Us (2023) · S2 É6 · FR- - Le prix","fini":false,"p":1782,"d":3574,"dernier":false,"episodes":16,"retirée":false}
+16:44:29 reprendre : série {"sn":"|FR| H (1998)","ep":"|FR| H (1998) · S3 É4","fini":false,"p":942,"d":1426,"dernier":false,"episodes":71,"retirée":false}
+16:44:29 reprendre : série {"sn":"|FR| Moi, quand je me réincarne en Slime (2018)","ep":"|FR| Moi, quand je me réincarne en Slime (2018) · S1 É17","fini":true,"p":0,"d":0,"dernier":false,"episodes":97,"retirée":false}
+16:44:29 reprendre : série {"sn":"|FR| Moi, quand je me réincarne en Slime (2018)","ep":"|FR| Moi, quand je me réincarne en Slime (2018) · S1 É18","fini":true,"p":0,"d":0,"dernier":false,"episodes":97,"retirée":false}
+16:44:48 pistes du fichier {"audio":2,"text":2,"dur":3575,"detail":["1:und:V_MPEGH/ISO/HEVC","2:fre:A_EAC3","2:eng:A_EAC3","17:fre:S_TEXT/UTF8:536 st","17:eng:S_TEXT/UTF8:537 st"]}
+16:44:49 abonnement {"mediaId":"_fGtm92o37SKPVB"}
+16:44:49 media.subscribe → {"mediaId":"_fGtm92o37SKPVB","subscribe":true}
+16:44:49 media.subscribe ← {"subscription":true}
+16:44:49 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_fGtm92o37SKPVB"}
+16:44:49 media.subscribe ← {"resourceInfo":{"context":"_fGtm92o37SKPVB","resourceList":[{"type":"VDEC","portNumber":0},{"type":"ADEC","portNumber":0}],"mediaId":"_fGtm92o37SKPVB"}}
+
+16:44:49 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":14,"remainingTime":14,"percent":140,"mediaId":"_fGtm92o37SKPVB"}}
+
+16:44:49 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_fGtm92o37SKPVB"}}
+
+16:44:49 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_fGtm92o37SKPVB"}}
+
+16:44:50 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":3574560,"numAudioTracks":2,"audioTrackInfo":[{"sampleRate":48,"channels":6,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":23.9760246,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":2,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"en","type":"text","periodStart":0,"languageName":"English"}]}],"mediaId":"_fGtm92o37SKPVB"}}
+
+16:44:50 vidéo chargée {"bridge":true,"mediaId":"_fGtm92o37SKPVB","textTracks":0,"audioTracks":2,"src":".mkv"}
+16:52:10 rechargement manuel {"t":2099}
+16:52:11 media.unsubscribe → {"mediaId":"_fGtm92o37SKPVB"}
+16:52:11 abonnement {"mediaId":"_L1kdI3UiiTquNx"}
+16:52:11 media.subscribe → {"mediaId":"_L1kdI3UiiTquNx","subscribe":true}
+16:52:11 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_fGtm92o37SKPVB"}
+16:52:11 media.subscribe ← {"subscription":true}
+16:52:11 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_L1kdI3UiiTquNx"}
+16:52:11 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":0,"remainingTime":0,"percent":0,"mediaId":"_L1kdI3UiiTquNx"}}
+
+16:52:11 media.subscribe ← {"resourceInfo":{"context":"_L1kdI3UiiTquNx","resourceList":[{"type":"VDEC","portNumber":0},{"type":"ADEC","portNumber":0}],"mediaId":"_L1kdI3UiiTquNx"}}
+
+16:52:11 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_L1kdI3UiiTquNx"}}
+
+16:52:11 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_L1kdI3UiiTquNx"}}
+
+16:52:11 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":3574560,"numAudioTracks":2,"audioTrackInfo":[{"sampleRate":48,"channels":6,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":23.9760246,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":2,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"en","type":"text","periodStart":0,"languageName":"English"}]}],"mediaId":"_L1kdI3UiiTquNx"}}
+
+16:52:11 vidéo chargée {"bridge":true,"mediaId":"_L1kdI3UiiTquNx","textTracks":0,"audioTracks":2,"src":".mkv"}
+17:17:08 pistes du fichier {"audio":2,"text":2,"dur":2984,"detail":["1:und:V_MPEGH/ISO/HEVC","2:fre:VFF:A_EAC3","2:eng:A_EAC3","17:fre:VFF:S_TEXT/UTF8:421 st","17:eng:S_TEXT/UTF8:430 st"]}
+17:17:08 media.unsubscribe → {"mediaId":"_L1kdI3UiiTquNx"}
+17:17:08 media.unsubscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_L1kdI3UiiTquNx"}
+17:17:08 abonnement {"mediaId":"_00W5eAmmMKfKTu"}
+17:17:08 media.subscribe → {"mediaId":"_00W5eAmmMKfKTu","subscribe":true}
+17:17:08 media.subscribe ← {"subscription":true}
+17:17:08 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_00W5eAmmMKfKTu"}
+17:17:09 media.subscribe ← {"resourceInfo":{"context":"_00W5eAmmMKfKTu","resourceList":[{"type":"VDEC","portNumber":0},{"type":"ADEC","portNumber":0}],"mediaId":"_00W5eAmmMKfKTu"}}
+
+17:17:09 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":2,"remainingTime":2,"percent":20,"mediaId":"_00W5eAmmMKfKTu"}}
+
+17:17:09 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_00W5eAmmMKfKTu"}}
+
+17:17:09 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_00W5eAmmMKfKTu"}}
+
+17:17:09 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":2984192,"numAudioTracks":2,"audioTrackInfo":[{"sampleRate":48,"channels":6,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":23.9760246,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":2,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"en","type":"text","periodStart":0,"languageName":"English"}]}],"mediaId":"_00W5eAmmMKfKTu"}}
+
+17:17:09 vidéo chargée {"bridge":true,"mediaId":"_00W5eAmmMKfKTu","textTracks":0,"audioTracks":2,"src":".mkv"}
+17:18:01 media.subscribe ← {"serviceName":"com.webos.pipeline._00W5eAmmMKfKTu","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._00W5eAmmMKfKTu is not running."}
+17:18:03 reprendre : série {"sn":"|FR-4K DV| The Last of Us (2023)","ep":"|FR-4K DV| The Last of Us (2023) · S2 É7 · FR- - Convergence","fini":false,"p":48,"d":2984,"dernier":true,"episodes":16,"retirée":false}
+===== lgmwz6rvxm 1.21.0 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+17:19:00 reprendre : série {"sn":"|FR-4K DV| The Last of Us (2023)","ep":"|FR-4K DV| The Last of Us (2023) · S2 É7 · FR- - Convergence","fini":false,"p":48,"d":2984,"dernier":true,"episodes":16,"retirée":false}
+17:19:00 reprendre : série {"sn":"|FR| Moi, quand je me réincarne en Slime (2018)","ep":"|FR| Moi, quand je me réincarne en Slime (2018) · S1 É18","fini":true,"p":0,"d":0,"dernier":false,"episodes":97,"retirée":false}
+===== lgmwzdk11e 1.21.0 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+20:28:50 reprendre : série {"sn":"|FR-4K DV| The Last of Us (2023)","ep":"|FR-4K DV| The Last of Us (2023) · S2 É7 · FR- - Convergence","fini":false,"p":48,"d":2984,"dernier":true,"episodes":16,"retirée":false}
+20:28:50 reprendre : série {"sn":"|FR| Moi, quand je me réincarne en Slime (2018)","ep":"|FR| Moi, quand je me réincarne en Slime (2018) · S1 É18","fini":true,"p":0,"d":0,"dernier":false,"episodes":97,"retirée":false}
+20:29:03 pistes du fichier {"audio":2,"text":2,"dur":2984,"detail":["1:und:V_MPEGH/ISO/HEVC","2:fre:VFF:A_EAC3","2:eng:A_EAC3","17:fre:VFF:S_TEXT/UTF8:421 st","17:eng:S_TEXT/UTF8:430 st"]}
+20:29:03 abonnement {"mediaId":"_0mxTcadEPWmeyc"}
+20:29:03 media.subscribe → {"mediaId":"_0mxTcadEPWmeyc","subscribe":true}
+20:29:03 media.subscribe ← {"subscription":true}
+20:29:03 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_0mxTcadEPWmeyc"}
+20:29:04 media.subscribe ← {"resourceInfo":{"context":"_0mxTcadEPWmeyc","resourceList":[{"type":"VDEC","portNumber":0},{"type":"ADEC","portNumber":0}],"mediaId":"_0mxTcadEPWmeyc"}}
+
+20:29:04 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":6,"remainingTime":6,"percent":60,"mediaId":"_0mxTcadEPWmeyc"}}
+
+20:29:04 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_0mxTcadEPWmeyc"}}
+
+20:29:04 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_0mxTcadEPWmeyc"}}
+
+20:29:04 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":2984192,"numAudioTracks":2,"audioTrackInfo":[{"sampleRate":48,"channels":6,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":23.9760246,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":2,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"en","type":"text","periodStart":0,"languageName":"English"}]}],"mediaId":"_0mxTcadEPWmeyc"}}
+
+20:29:04 vidéo chargée {"bridge":true,"mediaId":"_0mxTcadEPWmeyc","textTracks":0,"audioTracks":2,"src":".mkv"}
+21:01:48 rechargement manuel {"t":1990}
+21:01:48 media.unsubscribe → {"mediaId":"_0mxTcadEPWmeyc"}
+21:01:48 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_0mxTcadEPWmeyc"}
+21:01:48 abonnement {"mediaId":"_fb39Wn3Q5keoTd"}
+21:01:48 media.subscribe → {"mediaId":"_fb39Wn3Q5keoTd","subscribe":true}
+21:01:48 media.subscribe ← {"subscription":true}
+21:01:48 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_fb39Wn3Q5keoTd"}
+21:01:48 media.subscribe ← {"resourceInfo":{"context":"_fb39Wn3Q5keoTd","resourceList":[{"type":"VDEC","portNumber":0},{"type":"ADEC","portNumber":0}],"mediaId":"_fb39Wn3Q5keoTd"}}
+
+21:01:48 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":3,"remainingTime":3,"percent":30,"mediaId":"_fb39Wn3Q5keoTd"}}
+
+21:01:48 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_fb39Wn3Q5keoTd"}}
+
+21:01:48 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_fb39Wn3Q5keoTd"}}
+
+21:01:48 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":2984192,"numAudioTracks":2,"audioTrackInfo":[{"sampleRate":48,"channels":6,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":23.9760246,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":2,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"en","type":"text","periodStart":0,"languageName":"English"}]}],"mediaId":"_fb39Wn3Q5keoTd"}}
+
+21:01:48 vidéo chargée {"bridge":true,"mediaId":"_fb39Wn3Q5keoTd","textTracks":0,"audioTracks":2,"src":".mkv"}
+21:18:32 media.subscribe ← {"serviceName":"com.webos.pipeline._fb39Wn3Q5keoTd","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._fb39Wn3Q5keoTd is not running."}
+===== lgmx0dayle 1.21.0 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+13:10:24 media.subscribe ← {"subscription":true}
+13:10:24 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_LWwc9NbTPOvgAB"}
+13:10:24 media.subscribe ← {"resourceInfo":{"context":"_LWwc9NbTPOvgAB","resourceList":[{"type":"VDEC","portNumber":0},{"type":"ADEC","portNumber":1}],"mediaId":"_LWwc9NbTPOvgAB"}}
+
+13:10:24 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":1,"remainingTime":1,"percent":10,"mediaId":"_LWwc9NbTPOvgAB"}}
+
+13:10:24 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_LWwc9NbTPOvgAB"}}
+
+13:10:25 media.subscribe ← {"audioInfo":{"track":0,"immersive":"ATMOS","mediaId":"_LWwc9NbTPOvgAB"}}
+
+13:10:25 vidéo chargée {"bridge":true,"mediaId":"_LWwc9NbTPOvgAB","textTracks":0,"audioTracks":1,"src":".mkv"}
+13:10:25 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":2381600,"numAudioTracks":1,"audioTrackInfo":[{"sampleRate":48,"channels":10,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"ATMOS","periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":25,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":2,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"fr","type":"text","periodStart":0,"languageName":"French"}]}],"mediaId":"_LWwc9NbTPOvgAB"}}
+
+13:10:34 media.subscribe ← {"serviceName":"com.webos.pipeline._LWwc9NbTPOvgAB","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._LWwc9NbTPOvgAB is not running."}
+13:10:39 media.unsubscribe → {"mediaId":"_LWwc9NbTPOvgAB"}
+13:10:39 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_LWwc9NbTPOvgAB"}
+13:10:39 abonnement {"mediaId":"_fstuL1bcN7aJiM"}
+13:10:39 media.subscribe → {"mediaId":"_fstuL1bcN7aJiM","subscribe":true}
+13:10:39 media.subscribe ← {"subscription":true}
+13:10:39 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_fstuL1bcN7aJiM"}
+13:10:39 media.subscribe ← {"resourceInfo":{"context":"_fstuL1bcN7aJiM","resourceList":[{"type":"VDEC","portNumber":0},{"type":"ADEC","portNumber":1}],"mediaId":"_fstuL1bcN7aJiM"}}
+
+13:10:39 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_fstuL1bcN7aJiM"}}
+
+13:10:39 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":1,"remainingTime":1,"percent":10,"mediaId":"_fstuL1bcN7aJiM"}}
+
+13:10:40 media.subscribe ← {"audioInfo":{"track":0,"immersive":"ATMOS","mediaId":"_fstuL1bcN7aJiM"}}
+
+13:10:40 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":2381600,"numAudioTracks":1,"audioTrackInfo":[{"sampleRate":48,"channels":10,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"ATMOS","periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":25,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":2,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"fr","type":"text","periodStart":0,"languageName":"French"}]}],"mediaId":"_fstuL1bcN7aJiM"}}
+
+13:10:40 vidéo chargée {"bridge":true,"mediaId":"_fstuL1bcN7aJiM","textTracks":0,"audioTracks":1,"src":".mkv"}
+13:11:42 media.subscribe ← {"serviceName":"com.webos.pipeline._fstuL1bcN7aJiM","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._fstuL1bcN7aJiM is not running."}
+13:11:52 pistes du fichier {"audio":2,"text":4,"dur":3062,"detail":["1:und:V_MPEGH/ISO/HEVC","2:fre:French:A_EAC3","2:eng:English:A_EAC3","17:fre:French (SDH):S_TEXT/UTF8:837 st","17:eng:English (Forced):S_TEXT/UTF8:12 st:lus 6 incomplet","17:eng:English:S_TEXT/UTF8:616 st","17:eng:English (SDH):S_TEXT/UTF8:807 st"]}
+13:11:52 media.unsubscribe → {"mediaId":"_fstuL1bcN7aJiM"}
+13:11:52 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_fstuL1bcN7aJiM"}
+13:11:52 abonnement {"mediaId":"_0gKAZ17uwuQDr5"}
+13:11:52 media.subscribe → {"mediaId":"_0gKAZ17uwuQDr5","subscribe":true}
+13:11:52 media.subscribe ← {"subscription":true}
+13:11:52 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_0gKAZ17uwuQDr5"}
+13:11:52 media.subscribe ← {"resourceInfo":{"context":"_0gKAZ17uwuQDr5","resourceList":[{"type":"VDEC","portNumber":3},{"type":"ADEC","portNumber":1}],"mediaId":"_0gKAZ17uwuQDr5"}}
+
+13:11:52 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":1,"remainingTime":1,"percent":10,"mediaId":"_0gKAZ17uwuQDr5"}}
+
+13:11:52 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_0gKAZ17uwuQDr5"}}
+
+13:11:52 media.subscribe ← {"audioInfo":{"track":0,"immersive":"ATMOS","mediaId":"_0gKAZ17uwuQDr5"}}
+
+13:11:52 vidéo chargée {"bridge":true,"mediaId":"_0gKAZ17uwuQDr5","textTracks":0,"audioTracks":2,"src":".mkv"}
+13:11:52 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":3062432,"numAudioTracks":2,"audioTrackInfo":[{"sampleRate":48,"channels":10,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"ATMOS","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":25,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":4,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"en","type":"text","periodStart":0,"languageName":"English"},{"trackNum":2,"language":"en","type":"text","periodStart":0,"languageName":"English"},{"trackNum":3,"language":"en","type":"text","periodStart":0,"languageName":"English"}]}],"mediaId":"_0gKAZ17uwuQDr5"}}
+
+14:05:24 media.subscribe ← {"serviceName":"com.webos.pipeline._0gKAZ17uwuQDr5","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._0gKAZ17uwuQDr5 is not running."}
+20:28:16 pistes du fichier {"audio":1,"text":3,"dur":2606,"detail":["1:und:V_MPEGH/ISO/HEVC","2:fre:French:A_EAC3","17:fre:forced:French Forced:S_TEXT/UTF8:1 st:lus 1","17:fre:French:S_TEXT/UTF8:401 st","17:fre:French SDH:S_TEXT/UTF8:611 st"]}
+20:28:16 media.unsubscribe → {"mediaId":"_0gKAZ17uwuQDr5"}
+20:28:16 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_0gKAZ17uwuQDr5"}
+20:28:16 abonnement {"mediaId":"_0B94n2uzay9dlz"}
+20:28:16 media.subscribe → {"mediaId":"_0B94n2uzay9dlz","subscribe":true}
+20:28:16 media.subscribe ← {"subscription":true}
+20:28:16 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_0B94n2uzay9dlz"}
+20:28:16 media.subscribe ← {"resourceInfo":{"context":"_0B94n2uzay9dlz","resourceList":[{"type":"VDEC","portNumber":0},{"type":"ADEC","portNumber":1}],"mediaId":"_0B94n2uzay9dlz"}}
+
+20:28:16 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_0B94n2uzay9dlz"}}
+
+20:28:16 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":0,"remainingTime":0,"percent":0,"mediaId":"_0B94n2uzay9dlz"}}
+
+20:28:16 media.subscribe ← {"audioInfo":{"track":0,"immersive":"ATMOS","mediaId":"_0B94n2uzay9dlz"}}
+
+20:28:16 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":2605728,"numAudioTracks":1,"audioTrackInfo":[{"sampleRate":48,"channels":10,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"ATMOS","periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":25,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":3,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":2,"language":"fr","type":"text","periodStart":0,"languageName":"French"}]}],"mediaId":"_0B94n2uzay9dlz"}}
+
+20:28:16 choix text {"index":0,"service":true,"appli":true}
+20:28:16 media.setSubtitleEnable → {"mediaId":"_0B94n2uzay9dlz","enable":false}
+20:28:17 vidéo chargée {"bridge":true,"mediaId":"_0B94n2uzay9dlz","textTracks":0,"audioTracks":1,"src":".mkv"}
+20:28:17 media.setSubtitleEnable ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_0B94n2uzay9dlz"}
+20:28:18 media.subscribe ← {"serviceName":"com.webos.pipeline._0B94n2uzay9dlz","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._0B94n2uzay9dlz is not running."}
+20:28:22 media.unsubscribe → {"mediaId":"_0B94n2uzay9dlz"}
+20:28:22 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_0B94n2uzay9dlz"}
+20:28:23 abonnement {"mediaId":"_faP1BK7iDi92C1"}
+20:28:23 media.subscribe → {"mediaId":"_faP1BK7iDi92C1","subscribe":true}
+20:28:23 media.subscribe ← {"subscription":true}
+20:28:23 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_faP1BK7iDi92C1"}
+20:28:23 media.subscribe ← {"resourceInfo":{"context":"_faP1BK7iDi92C1","resourceList":[{"type":"VDEC","portNumber":0},{"type":"ADEC","portNumber":1}],"mediaId":"_faP1BK7iDi92C1"}}
+
+20:28:23 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_faP1BK7iDi92C1"}}
+
+20:28:23 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":1,"remainingTime":1,"percent":10,"mediaId":"_faP1BK7iDi92C1"}}
+
+20:28:23 media.subscribe ← {"audioInfo":{"track":0,"immersive":"ATMOS","mediaId":"_faP1BK7iDi92C1"}}
+
+20:28:23 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":2381600,"numAudioTracks":1,"audioTrackInfo":[{"sampleRate":48,"channels":10,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"ATMOS","periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":25,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":2,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"fr","type":"text","periodStart":0,"languageName":"French"}]}],"mediaId":"_faP1BK7iDi92C1"}}
+
+20:28:23 vidéo chargée {"bridge":true,"mediaId":"_faP1BK7iDi92C1","textTracks":0,"audioTracks":1,"src":".mkv"}
+21:06:35 media.unsubscribe → {"mediaId":"_faP1BK7iDi92C1"}
+21:06:36 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_faP1BK7iDi92C1"}
+21:06:36 abonnement {"mediaId":"_LBcVJK7X7b7dX8"}
+21:06:36 media.subscribe → {"mediaId":"_LBcVJK7X7b7dX8","subscribe":true}
+21:06:36 media.subscribe ← {"subscription":true}
+21:06:36 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_LBcVJK7X7b7dX8"}
+21:06:36 media.subscribe ← {"resourceInfo":{"context":"_LBcVJK7X7b7dX8","resourceList":[{"type":"VDEC","portNumber":0},{"type":"ADEC","portNumber":1}],"mediaId":"_LBcVJK7X7b7dX8"}}
+
+21:06:36 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":1,"remainingTime":1,"percent":10,"mediaId":"_LBcVJK7X7b7dX8"}}
+
+21:06:36 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_LBcVJK7X7b7dX8"}}
+
+21:06:36 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_LBcVJK7X7b7dX8"}}
+
+21:06:36 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":false,"startDate":-1,"rotation":0,"programInfo":[{"duration":2605728,"numAudioTracks":1,"audioTrackInfo":[{"sampleRate":48,"channels":10,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"eac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"ATMOS","periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"HEVC","trackId":-1,"width":3840,"height":2160,"frameRate":25,"level":5,"profile":"main-10","adaptationSetId":-1,"orgCodec":"HEVC","periodStart":-1}],"numSubtitleTracks":3,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":2,"language":"fr","type":"text","periodStart":0,"languageName":"French"}]}],"mediaId":"_LBcVJK7X7b7dX8"}}
+
+21:06:36 choix text {"index":0,"service":true,"appli":true}
+21:06:36 media.setSubtitleEnable → {"mediaId":"_LBcVJK7X7b7dX8","enable":false}
+21:06:36 vidéo chargée {"bridge":true,"mediaId":"_LBcVJK7X7b7dX8","textTracks":0,"audioTracks":1,"src":".mkv"}
+21:06:36 media.setSubtitleEnable ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_LBcVJK7X7b7dX8"}

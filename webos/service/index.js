@@ -273,9 +273,11 @@ function readTags(buf) {
 
 /* Index : nombre d'entrées par numéro de piste, et emplacement de chacune (out.pos[piste] = [{t, c, r, d}]) */
 function readCues(buf) {
-  var out = { pos: {} }, found = false;
-  each(buf, 0, buf.length, function (id, s, e) {
+  var out = { pos: {} }, found = false, cut = false;
+  each(buf, 0, buf.length, function (id, s, e, sz) {
     if (id !== MKV.CUES) return;
+    // index pas encore lu en entier : on attend la suite (sinon les dernières répliques manqueraient)
+    if (!sz.unknown && s + sz.val > buf.length) { cut = true; return true; }
     each(buf, s, e, function (cid, cs, ce) {
       if (cid !== MKV.CUEPOINT) return;
       var time = 0;
@@ -296,7 +298,7 @@ function readCues(buf) {
     });
     return true;
   });
-  return found ? out : null;
+  return found && !cut ? out : null;
 }
 
 /*
@@ -347,7 +349,7 @@ service.register('probe', function (message) {
     clearTimeout(timer);
     try { if (req) req.abort(); } catch (e) { /* déjà fermé */ }
     if (err && !head) message.respond({ returnValue: false, errorText: err.message });
-    else message.respond({ returnValue: true, tracks: tracks || (head ? head.tracks : []), dur: head ? head.dur : 0, chap: head && head.chap || [], redir: redir });
+    else message.respond({ returnValue: true, tracks: tracks || (head ? head.tracks : []), dur: head ? head.dur : 0, chap: head && head.chap || [], scale: head ? head.scale : 1e6, redir: redir });
   }
   /* Téléchargement d'une plage d'octets ; onData(tampon, fini) renvoie true pour arrêter */
   function range(u, from, len, redirects, onData) {
@@ -393,12 +395,14 @@ service.register('probe', function (message) {
         t = head.tracks[i];
         if (t.type !== 17) continue;
         var v = kind === 'tags' ? r[t.uid] : r[t.num];
-        if (v !== undefined) { t.frames = v; n++; }
+        if (v === undefined) continue;
+        if (kind === 'tags' || !(t.frames >= 0)) t.frames = v;
+        if (kind === 'cues') t.cues = v;
+        n++;
       }
-      if (!n && kind === 'tags') count('cues');
-      else if (kind === 'cues') events(r);
-      else if (small()) count('cues');
-      else finish(null);
+      // l'index sert toujours : il donne l'emplacement de chaque réplique (pistes complètes lues pendant la lecture)
+      if (kind === 'tags') count('cues');
+      else events(r);
       return true;
     });
   }
@@ -414,7 +418,17 @@ service.register('probe', function (message) {
     for (i = 0; i < head.tracks.length; i++) {
       t = head.tracks[i];
       list = cues.pos[t.num];
-      if (t.type !== 17 || !list || !list.length || list.length > SMALL_TRACK) continue;
+      if (t.type !== 17 || !list || !list.length) continue;
+      if (list.length > SMALL_TRACK) {
+        // piste longue : emplacements [début ms, octet, durée ms], si l'index couvre presque toutes les répliques
+        if (!(t.frames > 0) || list.length >= t.frames * 0.9) {
+          var msx = head.scale / 1e6;
+          t.pos = [];
+          for (j = 0; j < list.length; j++) if (list[j].c >= 0 && list[j].r >= 0) t.pos.push([Math.round(list[j].t * msx), head.seg + list[j].c + list[j].r + 4, Math.round(list[j].d * msx)]);
+          t.pos.sort(function (x, y) { return x[0] - y[0]; });
+        }
+        continue;
+      }
       t.events = [];
       for (j = 0; j < list.length; j++) if (list[j].c >= 0 && list[j].r >= 0) jobs.push({ t: t, cue: list[j] });
     }
@@ -454,6 +468,49 @@ service.register('probe', function (message) {
     if (subs) setTimeout(function () { count('tags'); }, 0); else finish(null);
     return true;
   });
+});
+
+/*
+ * Répliques d'une piste longue, lues à la demande pendant la lecture (un petit morceau du fichier par réplique,
+ * l'une après l'autre, sur une seule connexion réutilisée). items : [[début ms, octet, durée ms], …]
+ */
+var keepHttp = new http.Agent({ keepAlive: true, maxSockets: 1 }), keepHttps = new https.Agent({ keepAlive: true, maxSockets: 1 });
+function rangeGet(u, from, len, redirects, cb) {
+  var o = urlLib.parse(u), isS = o.protocol === 'https:', done = false;
+  function end(buf, code) { if (!done) { done = true; cb(buf, code); } }
+  var r = (isS ? https : http).request({
+    hostname: o.hostname, port: o.port, path: o.path, method: 'GET', agent: isS ? keepHttps : keepHttp,
+    headers: { 'User-Agent': UA, 'Accept': '*/*', 'Range': 'bytes=' + from + '-' + (from + len - 1) }, rejectUnauthorized: false
+  }, function (res) {
+    var code = res.statusCode;
+    if (code >= 300 && code < 400 && res.headers.location && redirects < 5) { res.resume(); rangeGet(urlLib.resolve(u, res.headers.location), from, len, redirects + 1, cb); return; }
+    if (code !== 206) { res.resume(); end(null, code); return; }
+    var parts = [];
+    res.on('data', function (d) { parts.push(d); });
+    res.on('end', function () { end(Buffer.concat(parts), code); });
+    res.on('error', function () { end(null, -1); });
+  });
+  r.setTimeout(8000, function () { r.abort(); });
+  r.on('error', function () { end(null, -1); });
+  r.end();
+}
+service.register('events', function (message) {
+  var p = message.payload || {}, items = p.items || [], out = [], k = 0, fails = 0, codes = {}, t0 = Date.now(), finished = false;
+  if (!p.url || !/^https?:\/\//i.test(p.url) || !(p.num > 0)) { message.respond({ returnValue: false, errorText: 'Paramètres invalides' }); return; }
+  function finish() { if (finished) return; finished = true; message.respond({ returnValue: true, events: out, missed: fails, codes: codes, ms: Date.now() - t0 }); }
+  (function next() {
+    // au plus 15 s par appel, et on arrête après 3 échecs de suite (serveur qui refuse)
+    if (k >= items.length || Date.now() - t0 > 15000 || fails >= 3 && out.length === 0) return finish();
+    var it = items[k++];
+    rangeGet(p.url, it[1], 4096, 0, function (buf, code) {
+      var ev = buf && readEvent(buf, p.num, p.codec || '');
+      if (ev) {
+        var d = ev.dur >= 0 ? ev.dur * (p.scale || 1e6) / 1e6 : it[2];
+        out.push({ s: it[0], e: it[0] + (d > 0 ? Math.round(d) : 3000), x: ev.text });
+      } else { fails++; codes[code] = (codes[code] || 0) + 1; }
+      setTimeout(next, 0);
+    });
+  })();
 });
 
 module.exports = { findTracks: findTracks, readHeader: readHeader, parseChapters: parseChapters, readTags: readTags, readCues: readCues, readEvent: readEvent };

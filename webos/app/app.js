@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.21.2';
+  var VERSION = '1.21.3';
   var SERVICE = 'luna://com.koala.tv.service/fetch';
 
   var K = {
@@ -905,7 +905,7 @@
           if (i >= 0) bridges.splice(i, 1);
           try { m = JSON.parse(raw); } catch (e) { /* ignoré */ }
           if (!m || m.returnValue === false) { Dbg.log('pistes : erreur', m && m.errorText); return fin(null); }
-          var out = { audio: [], text: [], dur: +m.dur || 0, chap: m.chap || [] }, k, t;
+          var out = { audio: [], text: [], dur: +m.dur || 0, chap: m.chap || [], scale: +m.scale || 1e6, url: url }, k, t;
           if (out.chap.length) Dbg.log('chapitres', out.chap.map(function (c) { return Math.round(c.t) + ':' + c.n; }));
           Dbg.log('redirection du serveur', m.redir || 'aucune');
           for (k = 0; k < (m.tracks || []).length; k++) {
@@ -914,7 +914,7 @@
           }
           Dbg.log('pistes du fichier', { audio: out.audio.length, text: out.text.length,
             dur: Math.round(+m.dur || 0),
-            detail: (m.tracks || []).map(function (x) { return x.type + ':' + x.lang + (x.forced ? ':forced' : '') + (x.name ? ':' + x.name : '') + ':' + x.codec + (x.frames >= 0 ? ':' + x.frames + ' st' : '') + (x.events ? ':lus ' + x.events.length + (x.complete ? '' : ' incomplet') : ''); }) });
+            detail: (m.tracks || []).map(function (x) { return x.type + ':' + x.lang + (x.forced ? ':forced' : '') + (x.name ? ':' + x.name : '') + ':' + x.codec + (x.frames >= 0 ? ':' + x.frames + ' st' : '') + (x.events ? ':lus ' + x.events.length + (x.complete ? '' : ' incomplet') : '') + (x.pos ? ':index ' + x.pos.length : ''); }) });
           self.cache[url] = out;
           fin(out);
         };
@@ -972,6 +972,8 @@
       var self = this;
       this.mediaId = id;
       Dbg.log('abonnement', { mediaId: id });
+      // sous-titres déjà affichés par l'appli : ceux de la TV restent coupés
+      if (this.custom) this.luna('setSubtitleEnable', { mediaId: id, enable: false });
       if (this.pending) {
         var pd = this.pending;
         this.pending = false;
@@ -1042,6 +1044,61 @@
      * de mise en forme ({\an8}, <font color=…>) telles quelles, l'appli les applique.
      */
     own: function (i) { var t = this.probed && i >= 0 && this.probed.text[i]; return t && t.complete && t.events && t.events.length ? t.events : null; },
+    /* Piste longue dont on connaît l'emplacement de chaque réplique : l'appli la lit au fil de la lecture */
+    streamable: function (i) { var t = this.probed && i >= 0 && this.probed.text[i]; return t && t.pos && t.pos.length && window.PalmServiceBridge ? t : null; },
+    subStream: function (t) {
+      var self = this, token = this.token;
+      this.subOn([]);
+      this.stream = { t: t, asked: {}, busy: false, fails: 0, token: token };
+      clearInterval(this.streamTimer);
+      this.streamTimer = setInterval(function () { self.streamTick(); }, 2000);
+      this.streamTick();
+    },
+    /* Répliques des 75 prochaines secondes pas encore lues : demandées au service par paquets de 20 */
+    streamTick: function () {
+      var st = this.stream, v = this.v, self = this;
+      if (!st || !v || st.busy || st.token !== this.token) return;
+      var now = v.currentTime * 1000, pos = st.t.pos, want = [], i;
+      for (i = 0; i < pos.length && want.length < 20; i++) {
+        if (pos[i][0] + 10000 < now) continue;
+        if (pos[i][0] > now + 75000) break;
+        if (!st.asked[i]) { st.asked[i] = 1; want.push(pos[i]); }
+      }
+      if (!want.length) return;
+      st.busy = true;
+      try {
+        var b = new window.PalmServiceBridge();
+        bridges.push(b);
+        b.onservicecallback = function (raw) {
+          var k = bridges.indexOf(b), m = null;
+          if (k >= 0) bridges.splice(k, 1);
+          st.busy = false;
+          if (self.stream !== st) return;
+          try { m = JSON.parse(raw); } catch (e) { /* ignoré */ }
+          var got = m && m.events ? m.events : [];
+          if (!got.length) {
+            // le serveur refuse : retour aux sous-titres de la TV (balises visibles, mais le texte est là)
+            Dbg.log('sous-titres lus par l\'appli : échec', { demandés: want.length, codes: m && m.codes, err: m && m.errorText });
+            if (++st.fails >= 3) self.streamGiveUp();
+            else for (var w = 0; w < want.length; w++) for (var q = 0; q < pos.length; q++) if (pos[q] === want[w]) delete st.asked[q];
+            return;
+          }
+          st.fails = 0;
+          for (var j = 0; j < got.length; j++) self.custom.push(got[j]);
+          self.custom.sort(function (x, y) { return x.s - y.s; });
+          self.subShown = -2;
+          self.subTick();
+          if (!st.logged) { st.logged = true; Dbg.log('sous-titres lus par l\'appli', { répliques: got.length, manquées: m.missed, ms: m.ms }); }
+        };
+        b.call('luna://com.koala.tv.service/events', JSON.stringify({ url: this.probed.url, num: st.t.num, codec: st.t.codec, scale: this.probed.scale, items: want }));
+      } catch (e) { st.busy = false; }
+    },
+    streamGiveUp: function () {
+      var i = this.curText;
+      this.subOff();
+      if (this.probed && this.probed.text[i]) this.probed.text[i].pos = null;
+      this.select('text', i);
+    },
     subOn: function (events) {
       var self = this;
       this.custom = events;
@@ -1052,6 +1109,9 @@
     },
     subOff: function () {
       this.custom = null;
+      this.stream = null;
+      clearInterval(this.streamTimer);
+      this.streamTimer = null;
       clearInterval(this.subTimer);
       this.subTimer = null;
       var el = $('p-sub');
@@ -1090,13 +1150,13 @@
       var self = this, tr, k;
       Dbg.log('choix ' + kind, { index: i, service: this.luna_(kind), appli: kind === 'text' && !!this.own(i) });
       if (kind === 'text') {
-        var own = this.own(i);
-        if (own) {
+        var own = this.own(i), lng = !own && this.streamable(i);
+        if (own || lng) {
           // sous-titres affichés par l'appli : ceux de la TV sont coupés
           this.curText = i;
           if (this.mediaId) this.luna('setSubtitleEnable', { mediaId: this.mediaId, enable: false });
           tr = this.v.textTracks; for (k = 0; tr && k < tr.length; k++) tr[k].mode = 'disabled';
-          this.subOn(own);
+          if (own) this.subOn(own); else this.subStream(lng);
           return;
         }
         this.subOff();

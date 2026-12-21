@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.21.3';
+  var VERSION = '1.21.4';
   var SERVICE = 'luna://com.koala.tv.service/fetch';
 
   var K = {
@@ -3824,7 +3824,11 @@
     checkNext: function () {
       var v = this.v, dur = v.duration, left = dur - v.currentTime;
       if (this.nextOff || this.i >= this.list.length - 1 || !(dur > 60) || !isFinite(dur)) return;
+      // l'épisode précédent tourne encore pendant le chargement du suivant : on ne regarde que la vidéo en cours
+      if (this.srcItem !== this.cur()) return;
       var from = this.outroLeft();
+      // retour en arrière (ou nouvel épisode) : l'encart n'a plus lieu d'être
+      if (this.nextOn && left > from + 2) { this.hideNext(false); return; }
       if (left <= from && left > 0) {
         if (!this.nextOn) {
           var nx = this.list[this.i + 1];
@@ -3964,6 +3968,7 @@
         if (self.credits && it.sid) Outro.set(it.sid, probed.dur - self.credits);
         Tracks.reset(v, probed);
         v.setAttribute('src', url);
+        self.srcItem = it;
         v.load();
         Tracks.early();
         var pr = v.play();

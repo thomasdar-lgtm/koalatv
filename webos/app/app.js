@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.21.4';
+  var VERSION = '1.21.5';
   var SERVICE = 'luna://com.koala.tv.service/fetch';
 
   var K = {
@@ -862,7 +862,8 @@
 
   /* Texte d'un sous-titre en HTML : balises ASS retirées, italique/gras/couleur appliqués, le reste échappé */
   function subHtml(x) {
-    x = String(x).replace(/\{[^}]*\}/g, '').replace(/\\N/gi, '\n').replace(/\\h/g, ' ');
+    // dessins ASS ({\p1}m 0 0 l …{\p0}) : ce n'est pas du texte
+    x = String(x).replace(/\{[^}]*\\p[1-9][^}]*\}[^{]*/g, '').replace(/\{[^}]*\}/g, '').replace(/\\N/gi, '\n').replace(/\\h/g, ' ');
     var parts = x.split(/(<[^>]*>)/), out = '', open = [], i, p, m;
     for (i = 0; i < parts.length; i++) {
       p = parts[i];
@@ -914,7 +915,7 @@
           }
           Dbg.log('pistes du fichier', { audio: out.audio.length, text: out.text.length,
             dur: Math.round(+m.dur || 0),
-            detail: (m.tracks || []).map(function (x) { return x.type + ':' + x.lang + (x.forced ? ':forced' : '') + (x.name ? ':' + x.name : '') + ':' + x.codec + (x.frames >= 0 ? ':' + x.frames + ' st' : '') + (x.events ? ':lus ' + x.events.length + (x.complete ? '' : ' incomplet') : '') + (x.pos ? ':index ' + x.pos.length : ''); }) });
+            detail: (m.tracks || []).map(function (x) { return x.type + ':' + x.lang + (x.forced ? ':forced' : '') + (x.name ? ':' + x.name : '') + ':' + x.codec + (x.frames >= 0 ? ':' + x.frames + ' st' : '') + (x.events ? ':lus ' + x.events.length + (x.complete ? '' : ' incomplet' + (x.missed ? ' ' + x.missed + ' ratés code ' + x.code : '')) : '') + (x.pos ? ':index ' + x.pos.length : ''); }) });
           self.cache[url] = out;
           fin(out);
         };
@@ -1049,7 +1050,7 @@
     subStream: function (t) {
       var self = this, token = this.token;
       this.subOn([]);
-      this.stream = { t: t, asked: {}, busy: false, fails: 0, token: token };
+      this.stream = { t: t, asked: {}, again: {}, busy: false, fails: 0, token: token };
       clearInterval(this.streamTimer);
       this.streamTimer = setInterval(function () { self.streamTick(); }, 2000);
       this.streamTick();
@@ -1062,9 +1063,14 @@
       for (i = 0; i < pos.length && want.length < 20; i++) {
         if (pos[i][0] + 10000 < now) continue;
         if (pos[i][0] > now + 75000) break;
-        if (!st.asked[i]) { st.asked[i] = 1; want.push(pos[i]); }
+        if (!st.asked[i]) { st.asked[i] = (st.again[i] || 0) + 1; want.push(pos[i]); }
       }
       if (!want.length) return;
+      // répliques pas obtenues : redemandées au prochain passage (3 essais au plus chacune)
+      function retry(list) {
+        for (var w = 0; w < list.length; w++) for (var q = 0; q < pos.length; q++)
+          if (pos[q][1] === list[w][1] && st.asked[q] < 3) { st.again[q] = st.asked[q]; delete st.asked[q]; }
+      }
       st.busy = true;
       try {
         var b = new window.PalmServiceBridge();
@@ -1080,15 +1086,16 @@
             // le serveur refuse : retour aux sous-titres de la TV (balises visibles, mais le texte est là)
             Dbg.log('sous-titres lus par l\'appli : échec', { demandés: want.length, codes: m && m.codes, err: m && m.errorText });
             if (++st.fails >= 3) self.streamGiveUp();
-            else for (var w = 0; w < want.length; w++) for (var q = 0; q < pos.length; q++) if (pos[q] === want[w]) delete st.asked[q];
+            else retry(want);
             return;
           }
           st.fails = 0;
+          if (m.lost && m.lost.length) { Dbg.log('répliques à relire', { nb: m.lost.length, codes: m.codes }); retry(m.lost); }
           for (var j = 0; j < got.length; j++) self.custom.push(got[j]);
           self.custom.sort(function (x, y) { return x.s - y.s; });
           self.subShown = -2;
           self.subTick();
-          if (!st.logged) { st.logged = true; Dbg.log('sous-titres lus par l\'appli', { répliques: got.length, manquées: m.missed, ms: m.ms }); }
+          if (!st.logged) { st.logged = true; Dbg.log('sous-titres lus par l\'appli', { répliques: got.length, ms: m.ms }); }
         };
         b.call('luna://com.koala.tv.service/events', JSON.stringify({ url: this.probed.url, num: st.t.num, codec: st.t.codec, scale: this.probed.scale, items: want }));
       } catch (e) { st.busy = false; }
@@ -1120,14 +1127,22 @@
     subTick: function () {
       var ev = this.custom, v = this.v;
       if (!ev || !v) return;
-      var t = v.currentTime * 1000, found = -1, i;
-      for (i = 0; i < ev.length; i++) { if (ev[i].s > t) break; if (t < ev[i].e) found = i; }
-      if (found === this.subShown) return;
-      this.subShown = found;
+      // toutes les répliques en cours (un panneau et un dialogue peuvent se chevaucher), sans doublon
+      var t = v.currentTime * 1000, on = [], top = true, i, h;
+      for (i = 0; i < ev.length; i++) {
+        if (ev[i].s > t) break;
+        if (t >= ev[i].e) continue;
+        h = subHtml(ev[i].x).replace(/^(<br>|\s)+|(<br>|\s)+$/g, '');
+        if (!h.replace(/<[^>]*>|\s/g, '') || on.indexOf(h) >= 0) continue;
+        on.push(h);
+        if (!/\{[^}]*\\an[789][^}]*\}/.test(ev[i].x)) top = false;
+      }
+      var html = on.slice(-3).join('<br>');
+      if (html === this.subShown) return;
+      this.subShown = html;
       var el = $('p-sub');
-      if (found < 0) { el.innerHTML = ''; el.className = ''; return; }
-      el.innerHTML = subHtml(ev[found].x);
-      el.className = 'on' + (/\{[^}]*\\an[789][^}]*\}/.test(ev[found].x) ? ' top' : '');
+      el.innerHTML = html;
+      el.className = html ? 'on' + (top ? ' top' : '') : '';
     },
     /* Le service de la TV a-t-il donné une liste pour ce type de piste ? */
     luna_: function (kind) { return (!!this.mediaId || !!this.probed) && (kind === 'text' ? this.text : this.audio).length > 0; },

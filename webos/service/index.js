@@ -352,7 +352,10 @@ service.register('probe', function (message) {
     else message.respond({ returnValue: true, tracks: tracks || (head ? head.tracks : []), dur: head ? head.dur : 0, chap: head && head.chap || [], scale: head ? head.scale : 1e6, redir: redir });
   }
   /* Téléchargement d'une plage d'octets ; onData(tampon, fini) renvoie true pour arrêter */
-  function range(u, from, len, redirects, onData) {
+  function range(u, from, len, redirects, handler) {
+    // une seule réponse finale par lecture : une erreur signalée après coup (connexion refermée) est ignorée
+    var over = false;
+    function onData(buf, end) { if (over) return true; var r = handler(buf, end); if (r || end) over = true; return r; }
     var o = urlLib.parse(u), lib = o.protocol === 'https:' ? https : http, mine;
     mine = req = lib.request({
       hostname: o.hostname, port: o.port, path: o.path, method: 'GET',
@@ -363,7 +366,8 @@ service.register('probe', function (message) {
         res.resume();
         finalUrl = urlLib.resolve(u, res.headers.location);
         if (!redir) redir = describe(u, finalUrl);
-        range(finalUrl, from, len, redirects + 1, onData);
+        over = true;
+        range(finalUrl, from, len, redirects + 1, handler);
         return;
       }
       // une plage hors début doit être honorée (206), sinon on ne lit pas tout le fichier
@@ -406,54 +410,42 @@ service.register('probe', function (message) {
       return true;
     });
   }
-  /* Une piste courte (forcés) existe-t-elle ? */
-  function small() {
-    for (var i = 0; i < head.tracks.length; i++) { var t = head.tracks[i]; if (t.type === 17 && t.frames > 0 && t.frames <= SMALL_TRACK) return true; }
-    return false;
-  }
   /* Lecture des répliques des pistes courtes, l'une après l'autre (une seule connexion à la fois) */
   function events(cues) {
-    var jobs = [], i, j, t, list;
+    var jobs = [], i, j, t, list, ms = head.scale / 1e6, k = 0, tries = 0;
     if (!cues || head.seg < 0) return finish(null);
     for (i = 0; i < head.tracks.length; i++) {
       t = head.tracks[i];
       list = cues.pos[t.num];
-      if (t.type !== 17 || !list || !list.length) continue;
-      if (list.length > SMALL_TRACK) {
-        // piste longue : emplacements [début ms, octet, durée ms], si l'index couvre presque toutes les répliques
-        if (!(t.frames > 0) || list.length >= t.frames * 0.9) {
-          var msx = head.scale / 1e6;
-          t.pos = [];
-          for (j = 0; j < list.length; j++) if (list[j].c >= 0 && list[j].r >= 0) t.pos.push([Math.round(list[j].t * msx), head.seg + list[j].c + list[j].r + 4, Math.round(list[j].d * msx)]);
-          t.pos.sort(function (x, y) { return x[0] - y[0]; });
-        }
-        continue;
+      // sous-titres en texte seulement (les PGS sont des images : la TV s'en charge)
+      if (t.type !== 17 || !/^S_TEXT/i.test(t.codec) || !list || !list.length) continue;
+      // emplacements [début ms, octet, durée ms], si l'index couvre presque toutes les répliques
+      if (!(t.frames > 0) || list.length >= t.frames * 0.9) {
+        t.pos = [];
+        for (j = 0; j < list.length; j++) if (list[j].c >= 0 && list[j].r >= 0) t.pos.push([Math.round(list[j].t * ms), head.seg + list[j].c + list[j].r + 4, Math.round(list[j].d * ms)]);
+        t.pos.sort(function (x, y) { return x[0] - y[0]; });
       }
+      if (list.length > SMALL_TRACK || !t.pos) continue;
       t.events = [];
-      for (j = 0; j < list.length; j++) if (list[j].c >= 0 && list[j].r >= 0) jobs.push({ t: t, cue: list[j] });
+      for (j = 0; j < t.pos.length; j++) jobs.push({ t: t, it: t.pos[j] });
     }
-    var ms = head.scale / 1e6, k = 0;
     (function nextJob() {
       if (done) return;
       if (k >= jobs.length) {
         for (var a = 0; a < head.tracks.length; a++) {
           var tr = head.tracks[a];
-          if (!tr.events) continue;
-          tr.events.sort(function (x, y) { return x.s - y.s; });
-          // complète : l'appli peut l'afficher elle-même (sinon la TV s'en charge)
-          tr.complete = (tr.missed || 0) <= 1 && tr.events.length > 0;
+          // complète : affichée telle quelle ; sinon l'appli relit les répliques manquantes pendant la lecture
+          if (tr.events) tr.complete = !tr.missed && tr.events.length > 0;
         }
         return finish(null);
       }
-      var job = jobs[k++], at = head.seg + job.cue.c + job.cue.r + 4;
-      range(finalUrl, at, 4096, 0, function (buf) {
-        var ev = buf && readEvent(buf, job.t.num, job.t.codec);
-        if (ev) {
-          var d = ev.dur >= 0 ? ev.dur : job.cue.d;
-          job.t.events.push({ s: Math.round(job.cue.t * ms), e: Math.round(job.cue.t * ms + (d > 0 ? d * ms : 3000)), x: ev.text });
-        } else job.t.missed = (job.t.missed || 0) + 1;
+      var job = jobs[k];
+      rangeGet(finalUrl, job.it[1], 4096, 0, function (buf, code) {
+        var ev = buf && lineOf(buf, job.t.num, job.t.codec, job.it, head.scale);
+        if (!ev && tries < 1) { tries++; setTimeout(nextJob, 250); return; }
+        tries = 0; k++;
+        if (ev) job.t.events.push(ev); else { job.t.missed = (job.t.missed || 0) + 1; job.t.code = code; }
         setTimeout(nextJob, 0);
-        return true;
       });
     })();
   }
@@ -475,9 +467,15 @@ service.register('probe', function (message) {
  * l'une après l'autre, sur une seule connexion réutilisée). items : [[début ms, octet, durée ms], …]
  */
 var keepHttp = new http.Agent({ keepAlive: true, maxSockets: 1 }), keepHttps = new https.Agent({ keepAlive: true, maxSockets: 1 });
+function lineOf(buf, num, codec, it, scale) {
+  var ev = readEvent(buf, num, codec);
+  if (!ev) return null;
+  var d = ev.dur >= 0 ? ev.dur * (scale || 1e6) / 1e6 : it[2];
+  return { s: it[0], e: it[0] + (d > 0 ? Math.round(d) : 3000), x: ev.text };
+}
 function rangeGet(u, from, len, redirects, cb) {
   var o = urlLib.parse(u), isS = o.protocol === 'https:', done = false;
-  function end(buf, code) { if (!done) { done = true; cb(buf, code); } }
+  function end(buf, code) { if (!done) { done = true; cb(buf, code, u); } }
   var r = (isS ? https : http).request({
     hostname: o.hostname, port: o.port, path: o.path, method: 'GET', agent: isS ? keepHttps : keepHttp,
     headers: { 'User-Agent': UA, 'Accept': '*/*', 'Range': 'bytes=' + from + '-' + (from + len - 1) }, rejectUnauthorized: false
@@ -495,19 +493,25 @@ function rangeGet(u, from, len, redirects, cb) {
   r.end();
 }
 service.register('events', function (message) {
-  var p = message.payload || {}, items = p.items || [], out = [], k = 0, fails = 0, codes = {}, t0 = Date.now(), finished = false;
+  var p = message.payload || {}, items = p.items || [], out = [], lost = [], k = 0, tries = 0, codes = {}, t0 = Date.now(), addr = p.url;
   if (!p.url || !/^https?:\/\//i.test(p.url) || !(p.num > 0)) { message.respond({ returnValue: false, errorText: 'Paramètres invalides' }); return; }
-  function finish() { if (finished) return; finished = true; message.respond({ returnValue: true, events: out, missed: fails, codes: codes, ms: Date.now() - t0 }); }
   (function next() {
-    // au plus 15 s par appel, et on arrête après 3 échecs de suite (serveur qui refuse)
-    if (k >= items.length || Date.now() - t0 > 15000 || fails >= 3 && out.length === 0) return finish();
-    var it = items[k++];
-    rangeGet(p.url, it[1], 4096, 0, function (buf, code) {
-      var ev = buf && readEvent(buf, p.num, p.codec || '');
-      if (ev) {
-        var d = ev.dur >= 0 ? ev.dur * (p.scale || 1e6) / 1e6 : it[2];
-        out.push({ s: it[0], e: it[0] + (d > 0 ? Math.round(d) : 3000), x: ev.text });
-      } else { fails++; codes[code] = (codes[code] || 0) + 1; }
+    // au plus 15 s par appel, et on arrête après 3 échecs sans aucune réussite (serveur qui refuse)
+    if (k >= items.length || Date.now() - t0 > 15000 || (lost.length >= 3 && !out.length)) {
+      for (; k < items.length; k++) lost.push(items[k]);
+      message.respond({ returnValue: true, events: out, lost: lost, codes: codes, ms: Date.now() - t0 });
+      return;
+    }
+    var it = items[k];
+    rangeGet(addr, it[1], 4096, 0, function (buf, code, final) {
+      var ev = buf && lineOf(buf, p.num, p.codec || '', it, p.scale);
+      if (!ev) {
+        codes[code] = (codes[code] || 0) + 1;
+        addr = p.url; // adresse finale peut-être périmée : on repasse par la redirection
+        if (tries < 1) { tries++; setTimeout(next, 250); return; }
+        lost.push(it);
+      } else { addr = final || addr; out.push(ev); }
+      tries = 0; k++;
       setTimeout(next, 0);
     });
   })();

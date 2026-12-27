@@ -43,6 +43,11 @@ android {
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        // miroir Google de Maven Central : le site d'origine refuse parfois les téléchargements de la CI (429)
+        unitTests.all {
+            it.systemProperty("robolectric.dependency.repo.id", "google-mirror")
+            it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+        }
     }
     lint {
         abortOnError = false

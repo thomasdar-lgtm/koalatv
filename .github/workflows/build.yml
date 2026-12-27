@@ -31,6 +31,11 @@ jobs:
           set -o pipefail
           ./gradlew assembleRelease --stacktrace --no-daemon 2>&1 | tee build.log
 
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-1
+
       - name: Screenshots
         continue-on-error: true
         run: ./gradlew testDebugUnitTest --tests 'com.koala.tv.ScreenshotTest' --tests 'com.koala.tv.SeekFocusTest' --tests 'com.koala.tv.SearchTest' --tests 'com.koala.tv.CastTest' --tests 'com.koala.tv.DownloadTest' --tests 'com.koala.tv.RelayTest' --tests 'com.koala.tv.ReloadTest' --tests 'com.koala.tv.OutroTest' --tests 'com.koala.tv.NextEpisodeTest' --tests 'com.koala.tv.QualityTest' --no-daemon 2>&1 | tail -80 > shots.log

@@ -321,6 +321,8 @@ input { font-family: inherit; }
 .p-row { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: baseline; -webkit-align-items: baseline; align-items: baseline; }
 #p-title { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; font-size: 2rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #p-pos { font-size: 1.1rem; color: #8B95A3; margin-left: 1.5rem; }
+#p-q { margin-top: .5rem; font-size: 1.05rem; line-height: 1.4rem; color: #8B95A3; white-space: pre-wrap; }
+#p-q:empty { display: none; }
 #p-epg { margin-top: .6rem; font-size: 1.2rem; line-height: 1.7rem; color: #B7C0CC; }
 #p-epg .now { color: #EDEFF2; }
 #p-epg .h { display: inline-block; width: 4.2rem; color: #4C9AFF; font-weight: 600; }

@@ -134,7 +134,7 @@ service.register('speed', function (message) {
  */
 var MKV = { SEGMENT: 0x18538067, SEEKHEAD: 0x114D9B74, SEEK: 0x4DBB, SEEKID: 0x53AB, SEEKPOS: 0x53AC,
   INFO: 0x1549A966, SCALE: 0x2AD7B1, DURATION: 0x4489, TRACKS: 0x1654AE6B, ENTRY: 0xAE, CLUSTER: 0x1F43B675,
-  NUM: 0xD7, UID: 0x73C5, TYPE: 0x83, LANG: 0x22B59C, BCP47: 0x22B59D, NAME: 0x536E, CODEC: 0x86, FORCED: 0x55AA, DEFAULT: 0x88,
+  NUM: 0xD7, UID: 0x73C5, TYPE: 0x83, LANG: 0x22B59C, BCP47: 0x22B59D, NAME: 0x536E, CODEC: 0x86, VIDEO: 0xE0, PW: 0xB0, PH: 0xBA, AUDIO: 0xE1, CH: 0x9F, FORCED: 0x55AA, DEFAULT: 0x88,
   TAGS: 0x1254C367, TAG: 0x7373, TARGETS: 0x63C0, TAGTRACK: 0x63C5, SIMPLE: 0x67C8, TAGNAME: 0x45A3, TAGSTR: 0x4487,
   CUES: 0x1C53BB6B, CUEPOINT: 0xBB, CUEPOS: 0xB7, CUETRACK: 0xF7, CUETIME: 0xB3, CUECLUSTER: 0xF1, CUEREL: 0xF0, CUEDUR: 0xB2,
   BLOCKGROUP: 0xA0, BLOCK: 0xA1, SIMPLEBLOCK: 0xA3, BLOCKDUR: 0x9B,
@@ -190,6 +190,24 @@ function each(buf, a, b, fn) {
   }
 }
 
+/*
+ * Débit d'une piste Dolby Digital (AC-3 / E-AC-3) lu dans ses premières trames : bloc de la piste (n° + 0x80, temps, drapeaux) puis 0B 77.
+ */
+var AC3_KBPS = [32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 576, 640];
+function dolbyRate(buf, num) {
+  for (var i = 4; i < buf.length - 8; i++) {
+    if (buf[i] !== 0x0B || buf[i + 1] !== 0x77) continue;
+    // trame seule dans son bloc, ou plusieurs regroupées (drapeau de regroupement, puis leurs tailles)
+    var ok = buf[i - 4] === (0x80 | num);
+    for (var b = 5; !ok && b <= 24 && b <= i; b++) ok = buf[i - b] === (0x80 | num) && (buf[i - b + 3] & 6) !== 0 && (buf[i - b + 3] & 0x70) === 0;
+    if (!ok) continue;
+    var id = buf[i + 5] >> 3, fs = [48000, 44100, 32000][buf[i + 4] >> 6];
+    if (id <= 10) { var k = AC3_KBPS[(buf[i + 4] & 0x3F) >> 1]; if (k && fs) return k * 1000; }
+    else if (id <= 16 && fs) return Math.round(((((buf[i + 2] & 7) << 8) | buf[i + 3]) + 1) * 16 * fs / ([1, 2, 3, 6][(buf[i + 4] >> 4) & 3] * 256));
+  }
+  return 0;
+}
+
 function parseTracks(buf, a, b) {
   var out = [];
   each(buf, a, b, function (id, s, e) {
@@ -203,6 +221,8 @@ function parseTracks(buf, a, b) {
       else if (cid === MKV.BCP47) t.bcp = txt(buf, cs, ce);
       else if (cid === MKV.NAME) t.name = txt(buf, cs, ce);
       else if (cid === MKV.CODEC) t.codec = txt(buf, cs, ce);
+      else if (cid === MKV.VIDEO) each(buf, cs, ce, function (x, xs, xe) { if (x === MKV.PW) t.w = uint(buf, xs, xe); else if (x === MKV.PH) t.h = uint(buf, xs, xe); });
+      else if (cid === MKV.AUDIO) each(buf, cs, ce, function (x, xs, xe) { if (x === MKV.CH) t.ch = uint(buf, xs, xe); });
       else if (cid === MKV.FORCED) t.forced = uint(buf, cs, ce) === 1;
       else if (cid === MKV.DEFAULT) t.def = uint(buf, cs, ce) === 1;
     });
@@ -250,20 +270,22 @@ function readHeader(buf) {
 
 /* Statistiques : nombre de sous-titres par piste (identifiant unique → nombre) */
 function readTags(buf) {
-  var out = {}, found = false;
+  var out = { bps: {} }, found = false;
   each(buf, 0, buf.length, function (id, s, e) {
     if (id !== MKV.TAGS) return;
     each(buf, s, e, function (tid, ts, te) {
       if (tid !== MKV.TAG) return;
-      var uid = '', frames = -1;
+      var uid = '', frames = -1, bps = 0;
       each(buf, ts, te, function (k, ks, ke) {
         if (k === MKV.TARGETS) each(buf, ks, ke, function (x, xs, xe) { if (x === MKV.TAGTRACK) uid = buf.toString('hex', xs, xe); });
         else if (k === MKV.SIMPLE) {
           var name = '', val = '';
           each(buf, ks, ke, function (x, xs, xe) { if (x === MKV.TAGNAME) name = txt(buf, xs, xe); else if (x === MKV.TAGSTR) val = txt(buf, xs, xe); });
           if (name === 'NUMBER_OF_FRAMES') frames = parseInt(val, 10);
+          else if (/^BPS(-|$)/.test(name)) bps = parseInt(val, 10) || bps;
         }
       });
+      if (uid && bps > 0) out.bps[uid] = bps;
       if (uid && frames >= 0) { out[uid] = frames; found = true; }
     });
     return true;
@@ -335,7 +357,7 @@ service.register('probe', function (message) {
   var p = message.payload || {}, url = p.url, max = p.maxBytes || 4 * 1024 * 1024, done = false, req = null;
   if (!url || !/^https?:\/\//i.test(url)) { message.respond({ returnValue: false, errorText: 'Adresse invalide' }); return; }
   var timer = setTimeout(function () { finish(new Error('Délai dépassé')); }, (p.seconds || 6) * 1000);
-  var head = null, finalUrl = url, redir = null;
+  var head = null, finalUrl = url, redir = null, total = 0;
   /* Redirection du serveur (dépannage) : hôte changé, noms des paramètres, dates d'expiration éventuelles (secondes restantes) */
   function describe(from, to) {
     var a = urlLib.parse(from), b = urlLib.parse(to, true), names = Object.keys(b.query || {}), exp = {}, now = Date.now() / 1000;
@@ -349,7 +371,7 @@ service.register('probe', function (message) {
     clearTimeout(timer);
     try { if (req) req.abort(); } catch (e) { /* déjà fermé */ }
     if (err && !head) message.respond({ returnValue: false, errorText: err.message });
-    else message.respond({ returnValue: true, tracks: tracks || (head ? head.tracks : []), dur: head ? head.dur : 0, chap: head && head.chap || [], scale: head ? head.scale : 1e6, redir: redir });
+    else message.respond({ returnValue: true, tracks: tracks || (head ? head.tracks : []), dur: head ? head.dur : 0, chap: head && head.chap || [], scale: head ? head.scale : 1e6, size: total, redir: redir });
   }
   /* Téléchargement d'une plage d'octets ; onData(tampon, fini) renvoie true pour arrêter */
   function range(u, from, len, redirects, handler) {
@@ -372,7 +394,8 @@ service.register('probe', function (message) {
       }
       // une plage hors début doit être honorée (206), sinon on ne lit pas tout le fichier
       if (code < 200 || code >= 300 || (from > 0 && code !== 206)) { res.resume(); onData(null, true); return; }
-      var parts = [], got = 0, lastTry = 0, stop = false;
+      var parts = [], got = 0, lastTry = 0, stop = false, cr = /\/(\d+)\s*$/.exec(res.headers['content-range'] || '');
+      if (cr) total = +cr[1];
       res.on('data', function (d) {
         if (stop) return;
         parts.push(d); got += d.length;
@@ -381,7 +404,9 @@ service.register('probe', function (message) {
         if (onData(Buffer.concat(parts), got >= len)) { stop = true; try { mine.abort(); } catch (e) { /* fermé */ } }
       });
       res.on('end', function () { if (!stop) { stop = true; onData(Buffer.concat(parts), true); } });
-      res.on('error', function () { if (!stop) { stop = true; onData(null, true); } });
+      function cut() { if (!stop) { stop = true; onData(got ? Buffer.concat(parts) : null, true); } }
+      res.on('aborted', cut);
+      res.on('error', cut);
     });
     var failed = false;
     mine.on('error', function () { if (!failed) { failed = true; onData(null, true); } });
@@ -397,6 +422,7 @@ service.register('probe', function (message) {
       var i, t, n = 0;
       if (r) for (i = 0; i < head.tracks.length; i++) {
         t = head.tracks[i];
+        if (kind === 'tags' && r.bps[t.uid]) t.bps = r.bps[t.uid];
         if (t.type !== 17) continue;
         var v = kind === 'tags' ? r[t.uid] : r[t.num];
         if (v === undefined) continue;
@@ -455,6 +481,10 @@ service.register('probe', function (message) {
     var h = readHeader(buf);
     if (!h && !end) return false;
     head = h || { tracks: [], seg: -1, seek: {}, dur: 0 };
+    // débit du son Dolby : ses premières trames arrivent juste après l'en-tête (on lit 1,5 Mo au plus)
+    var miss = false;
+    head.tracks.forEach(function (t) { if (/^A_E?AC3/.test(t.codec) && !(t.bps = dolbyRate(buf, t.num))) miss = true; });
+    if (miss && !end && buf.length < 1500000) return false;
     var subs = 0;
     for (var i = 0; i < head.tracks.length; i++) if (head.tracks[i].type === 17) subs++;
     if (subs) setTimeout(function () { count('tags'); }, 0); else finish(null);
@@ -464,9 +494,8 @@ service.register('probe', function (message) {
 
 /*
  * Répliques d'une piste longue, lues à la demande pendant la lecture (un petit morceau du fichier par réplique,
- * l'une après l'autre, sur une seule connexion réutilisée). items : [[début ms, octet, durée ms], …]
+ * l'une après l'autre). items : [[début ms, octet, durée ms], …]
  */
-var keepHttp = new http.Agent({ keepAlive: true, maxSockets: 1 }), keepHttps = new https.Agent({ keepAlive: true, maxSockets: 1 });
 function lineOf(buf, num, codec, it, scale) {
   var ev = readEvent(buf, num, codec);
   if (!ev) return null;
@@ -474,22 +503,28 @@ function lineOf(buf, num, codec, it, scale) {
   return { s: it[0], e: it[0] + (d > 0 ? Math.round(d) : 3000), x: ev.text };
 }
 function rangeGet(u, from, len, redirects, cb) {
-  var o = urlLib.parse(u), isS = o.protocol === 'https:', done = false;
+  var o = urlLib.parse(u), isS = o.protocol === 'https:', done = false, parts = [], got = 0, r;
   function end(buf, code) { if (!done) { done = true; cb(buf, code, u); } }
-  var r = (isS ? https : http).request({
-    hostname: o.hostname, port: o.port, path: o.path, method: 'GET', agent: isS ? keepHttps : keepHttp,
+  // le serveur coupe souvent la connexion après l'envoi, sans fin propre : ce qui est arrivé est gardé
+  function cut(e) { end(got ? Buffer.concat(parts) : null, (e && (e.code || e.message) || 'coupure') + '/' + got); }
+  r = (isS ? https : http).request({
+    hostname: o.hostname, port: o.port, path: o.path, method: 'GET',
     headers: { 'User-Agent': UA, 'Accept': '*/*', 'Range': 'bytes=' + from + '-' + (from + len - 1) }, rejectUnauthorized: false
   }, function (res) {
     var code = res.statusCode;
-    if (code >= 300 && code < 400 && res.headers.location && redirects < 5) { res.resume(); rangeGet(urlLib.resolve(u, res.headers.location), from, len, redirects + 1, cb); return; }
+    if (code >= 300 && code < 400 && res.headers.location && redirects < 5) { done = true; res.resume(); rangeGet(urlLib.resolve(u, res.headers.location), from, len, redirects + 1, cb); return; }
     if (code !== 206) { res.resume(); end(null, code); return; }
-    var parts = [];
-    res.on('data', function (d) { parts.push(d); });
+    res.on('data', function (d) {
+      if (done) return;
+      parts.push(d); got += d.length;
+      if (got >= len) { end(Buffer.concat(parts), code); try { r.abort(); } catch (e) { /* fermé */ } }
+    });
     res.on('end', function () { end(Buffer.concat(parts), code); });
-    res.on('error', function () { end(null, -1); });
+    res.on('aborted', cut);
+    res.on('error', cut);
   });
-  r.setTimeout(8000, function () { r.abort(); });
-  r.on('error', function () { end(null, -1); });
+  r.setTimeout(8000, function () { r.abort(); cut({ code: 'delai' }); });
+  r.on('error', cut);
   r.end();
 }
 service.register('events', function (message) {

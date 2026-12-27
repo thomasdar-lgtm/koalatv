@@ -61,6 +61,7 @@ class PlayerActivity : BaseActivity() {
     private lateinit var overlay: View
     private lateinit var ovTitle: TextView
     private lateinit var ovPos: TextView
+    private lateinit var ovQuality: TextView
     private lateinit var ovEpg: TextView
     private lateinit var tvStatus: TextView
     private lateinit var tvNumber: TextView
@@ -244,6 +245,7 @@ class PlayerActivity : BaseActivity() {
         overlay = findViewById(R.id.overlay)
         ovTitle = findViewById(R.id.ov_title)
         ovPos = findViewById(R.id.ov_pos)
+        ovQuality = findViewById(R.id.ov_quality)
         ovEpg = findViewById(R.id.ov_epg)
         tvStatus = findViewById(R.id.tv_status)
         tvNumber = findViewById(R.id.tv_number)
@@ -526,9 +528,18 @@ class PlayerActivity : BaseActivity() {
         showInfo()
     }
 
+    /** Qualité de l'image et du son en cours, sous le titre. */
+    private fun showQuality() {
+        val p = player
+        val t = if (p == null) "" else qualityText(p.videoFormat, p.audioFormat, p.videoSize.width, p.videoSize.height)
+        ovQuality.text = t
+        ovQuality.visibility = if (t.isEmpty()) View.GONE else View.VISIBLE
+    }
+
     private fun showInfo(keep: Boolean = false) {
         val item = current
         ovTitle.text = item.title
+        showQuality()
         ovPos.text = when {
             !item.live -> ""
             item.num > 0 -> "Chaîne ${item.num}"
@@ -707,12 +718,13 @@ class PlayerActivity : BaseActivity() {
     }
 
     private val listener = object : Player.Listener {
-        override fun onVideoSizeChanged(videoSize: VideoSize) = updatePip()
+        override fun onVideoSizeChanged(videoSize: VideoSize) { updatePip(); showQuality() }
 
         override fun onIsPlayingChanged(isPlaying: Boolean) = updatePip()
 
         /** Mémorise la langue audio et les sous-titres en cours, pour les prochaines lectures. */
         override fun onTracksChanged(tracks: Tracks) {
+            handler.postDelayed({ if (player != null) showQuality() }, 800)
             val audio = tracks.groups.filter { it.type == C.TRACK_TYPE_AUDIO }
             val text = tracks.groups.filter { it.type == C.TRACK_TYPE_TEXT }
             if (audio.size > 1) {

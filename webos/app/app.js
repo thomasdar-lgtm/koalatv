@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.21.6';
+  var VERSION = '1.21.7';
   var SERVICE = 'luna://com.koala.tv.service/fetch';
 
   var K = {
@@ -882,6 +882,13 @@
     while (open.length) out += '</' + open.pop() + '>';
     return out;
   }
+  /* Définition d'après la largeur (un film au format cinéma fait 1920 × 800) */
+  function resName(w, h) { return w >= 3000 ? '4K' : w >= 1800 || h >= 1000 ? '1080p' : w >= 1200 || h >= 700 ? '720p' : (h || w) + 'p'; }
+  function codecName(c) {
+    c = String(c || '').toUpperCase();
+    return /HEVC|H\.?265/.test(c) ? 'H.265' : /AVC|H\.?264/.test(c) ? 'H.264' : /AV1|AV01/.test(c) ? 'AV1' : /VP9|VP09/.test(c) ? 'VP9' : /MPEG2/.test(c) ? 'MPEG-2' : /MPEG4/.test(c) && /^V_|VIDEO/.test(c) ? 'MPEG-4' :
+      /E-?AC-?3/.test(c) ? 'Dolby Digital+' : /AC-?3/.test(c) ? 'Dolby Digital' : /TRUEHD/.test(c) ? 'Dolby TrueHD' : /DTS|DCA/.test(c) ? 'DTS' : /AAC/.test(c) ? 'AAC' : /L3|MP3/.test(c) ? 'MP3' : /MPEG|MP2/.test(c) && /^A_/.test(c) ? 'MP2' : /OPUS/.test(c) ? 'Opus' : /FLAC/.test(c) ? 'FLAC' : /PCM/.test(c) ? 'PCM' : '';
+  }
   /* Nom de piste lisible : « SRT Forced FR » → « forcés », « French Full » → « complets », « SDH » → « malentendants » */
   function cleanTrackName(x) {
     if (/forc/i.test(x)) return 'forcés';
@@ -910,16 +917,16 @@
           if (i >= 0) bridges.splice(i, 1);
           try { m = JSON.parse(raw); } catch (e) { /* ignoré */ }
           if (!m || m.returnValue === false) { Dbg.log('pistes : erreur', m && m.errorText); return fin(null); }
-          var out = { audio: [], text: [], dur: +m.dur || 0, chap: m.chap || [], scale: +m.scale || 1e6, url: url }, k, t;
+          var out = { audio: [], text: [], dur: +m.dur || 0, chap: m.chap || [], scale: +m.scale || 1e6, size: +m.size || 0, video: null, url: url }, k, t;
           if (out.chap.length) Dbg.log('chapitres', out.chap.map(function (c) { return Math.round(c.t) + ':' + c.n; }));
           Dbg.log('redirection du serveur', m.redir || 'aucune');
           for (k = 0; k < (m.tracks || []).length; k++) {
             t = m.tracks[k];
-            if (t.type === 2) out.audio.push(t); else if (t.type === 17) out.text.push(t);
+            if (t.type === 2) out.audio.push(t); else if (t.type === 17) out.text.push(t); else if (t.type === 1 && !out.video) out.video = t;
           }
           Dbg.log('pistes du fichier', { audio: out.audio.length, text: out.text.length,
-            dur: Math.round(+m.dur || 0),
-            detail: (m.tracks || []).map(function (x) { return x.type + ':' + x.lang + (x.forced ? ':forced' : '') + (x.name ? ':' + x.name : '') + ':' + x.codec + (x.frames >= 0 ? ':' + x.frames + ' st' : '') + (x.events ? ':lus ' + x.events.length + (x.complete ? '' : ' incomplet' + (x.missed ? ' ' + x.missed + ' ratés code ' + x.code : '')) : '') + (x.pos ? ':index ' + x.pos.length : ''); }) });
+            dur: Math.round(+m.dur || 0), Mo: Math.round(out.size / 1048576),
+            detail: (m.tracks || []).map(function (x) { return x.type + ':' + x.lang + (x.forced ? ':forced' : '') + (x.name ? ':' + x.name : '') + ':' + x.codec + (x.h ? ':' + x.w + 'x' + x.h : '') + (x.ch ? ':' + x.ch + 'ch' : '') + (x.bps ? ':' + Math.round(x.bps / 1000) + 'k' : '') + (x.frames >= 0 ? ':' + x.frames + ' st' : '') + (x.events ? ':lus ' + x.events.length + (x.complete ? '' : ' incomplet' + (x.missed ? ' ' + x.missed + ' ratés code ' + x.code : '')) : '') + (x.pos ? ':index ' + x.pos.length : ''); }) });
           self.cache[url] = out;
           fin(out);
         };
@@ -954,6 +961,7 @@
       this.subOff();
       this.v = v; this.mediaId = null; this.pending = false; this.audio = []; this.text = []; this.curAudio = 0; this.curText = -1; this.applied = false;
       this.probed = probed || null;
+      this.media = {};
       if (this.probed) {
         // pistes connues par le fichier : la TV joue la piste audio par défaut
         for (var k = 0; k < this.probed.audio.length; k++) if (this.probed.audio[k].def) { this.curAudio = k; break; }
@@ -987,13 +995,37 @@
       }
       this.sub = this.luna('subscribe', { mediaId: id, subscribe: true }, function (m) {
         if (token !== self.token || !m) return;
+        var vi = m.videoInfo, vt = self.find(m, 'videoTrackInfo');
+        if (vi) { self.media.w = vi.width; self.media.h = vi.height; self.media.codec = vi.codec; self.media.bps = vi.bitRate; self.media.hdr = vi.hdrType; }
+        else if (vt && vt[0] && !self.media.w) { self.media.w = vt[0].width; self.media.h = vt[0].height; self.media.codec = vt[0].codec; }
         var info = self.find(m, 'subtitleTrackInfo'), ainfo = self.find(m, 'audioTrackInfo');
         if (!info && !ainfo) return;
         // la liste lue dans le fichier garde la priorité : elle porte les noms (« forcés », « complets »…)
         if (info && info.length && !(self.probed && self.probed.text.length)) self.text = self.label(info);
         if (ainfo && ainfo.length && !(self.probed && self.probed.audio.length)) self.audio = self.label(ainfo);
+        if (ainfo && ainfo.length) self.media.audio = ainfo;
         self.applyPrefs();
       });
+    },
+    /* Qualité de la vidéo et du son en cours : « 1080p H.264 · 3,1 Mbit/s   |   Français · Dolby Digital 5.1 · 384 kbit/s » */
+    quality: function () {
+      var v = this.v, p = this.probed || {}, md = this.media || {}, pv = p.video || {}, a = (p.audio || [])[this.curAudio], ma = (md.audio || [])[this.curAudio] || {};
+      var w = md.w || pv.w || (v && v.videoWidth) || 0, h = md.h || pv.h || (v && v.videoHeight) || 0, img = [], son = [], c;
+      if (w) img.push(resName(w, h) + (codecName(pv.codec || md.codec) ? ' ' + codecName(pv.codec || md.codec) : ''));
+      var hdr = { hdr10: 'HDR10', hdr10plus: 'HDR10+', dolbyvision: 'Dolby Vision', hlg: 'HLG', hlghdr: 'HLG' }[String(md.hdr || '').toLowerCase().replace(/[^a-z0-9]/g, '')];
+      if (hdr) img.push(hdr);
+      // débit de l'image : statistiques du fichier, sinon débit moyen du fichier entier
+      var rate = pv.bps || (p.size && p.dur ? p.size * 8 / p.dur : 0) || md.bps || 0;
+      if (img.length && rate > 0) img.push((rate / 1e6).toFixed(1).replace('.', ',') + ' Mbit/s');
+      if (a || ma.codec) {
+        var ln = langName(a ? a.lang : ma.language), ch = +(ma.channels || (a && a.ch)) || 0;
+        if (ln) son.push(ln);
+        c = codecName(a ? a.codec : ma.codec);
+        ch = { 1: 'mono', 2: 'stéréo', 6: '5.1', 8: '7.1' }[ch] || (ch ? ch + ' canaux' : '');
+        if (c || ch) son.push((c + ' ' + ch).replace(/^ | $/g, ''));
+        if (a && a.bps) son.push(Math.round(a.bps / 1000) + ' kbit/s');
+      }
+      return (img.length ? 'Image  ' + img.join(' · ') : '') + (img.length && son.length ? '     ' : '') + (son.length ? 'Son  ' + son.join(' · ') : '');
     },
     /* Appelé quand la vidéo est chargée */
     attach: function () {
@@ -4119,6 +4151,8 @@
       save('pos', P.pos);
     },
     paintProgress: function () {
+      var q = Tracks.quality();
+      if ($('p-q').textContent !== q) $('p-q').textContent = q;
       var v = this.v, dur = v.duration, t = v.currentTime;
       var ok = dur > 0 && isFinite(dur);
       $('p-prog').style.width = (ok ? Math.min(100, t / dur * 100) : 0) + '%';
@@ -4132,6 +4166,7 @@
       var self = this, it = this.cur();
       $('p-title').textContent = it.title;
       $('p-pos').textContent = !it.live ? (this.list.length > 1 ? it.rank || '' : '') : it.num > 0 ? 'Chaîne ' + it.num : this.list.length > 1 ? (this.i + 1) + ' / ' + this.list.length : '';
+      $('p-q').textContent = Tracks.quality();
       cls($('p-vod'), 'on', !it.live);
       if (!it.live) this.paintProgress();
       var epg = $('p-epg');

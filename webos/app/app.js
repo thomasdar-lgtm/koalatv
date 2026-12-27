@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.21.7';
+  var VERSION = '1.21.8';
   var SERVICE = 'luna://com.koala.tv.service/fetch';
 
   var K = {
@@ -1081,8 +1081,13 @@
      * de mise en forme ({\an8}, <font color=…>) telles quelles, l'appli les applique.
      */
     own: function (i) { var t = this.probed && i >= 0 && this.probed.text[i]; return t && t.complete && t.events && t.events.length ? t.events : null; },
-    /* Piste longue dont on connaît l'emplacement de chaque réplique : l'appli la lit au fil de la lecture */
-    streamable: function (i) { var t = this.probed && i >= 0 && this.probed.text[i]; return t && t.pos && t.pos.length && window.PalmServiceBridge ? t : null; },
+    /*
+     * Piste longue dont on connaît l'emplacement de chaque réplique : l'appli la lit au fil de la lecture,
+     * mais seulement depuis le PC de la maison. En ligne, l'abonnement n'admet qu'une connexion :
+     * toute demande faite pendant la vidéo la coupe (« Reconnexion »). La TV affiche alors ces sous-titres elle-même.
+     */
+    local: false,
+    streamable: function (i) { if (!this.local) return null; var t = this.probed && i >= 0 && this.probed.text[i]; return t && t.pos && t.pos.length && window.PalmServiceBridge ? t : null; },
     subStream: function (t) {
       var self = this, token = this.token;
       this.subOn([]);
@@ -4014,6 +4019,7 @@
       // liste des pistes lue dans le fichier avant la lecture (l'abonnement n'autorise qu'une connexion)
       Tracks.probe(url, function (probed) {
         if (token !== self.loadToken || self.cur() !== it) return;
+        Tracks.local = !!pc;
         self.credits = Outro.fromChapters(probed && probed.chap, probed && probed.dur);
         // durée du générique trouvée dans le fichier : partagée avec les autres appareils (ils ne lisent pas les chapitres)
         if (self.credits && it.sid) Outro.set(it.sid, probed.dur - self.credits);

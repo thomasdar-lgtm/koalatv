@@ -146,27 +146,9 @@ class SeriesActivity : BaseActivity() {
 
     private fun started(e: Episode) = Prefs.getPos("e${e.id}") > 0 || Seen.has("e${e.id}")
 
-    /** Index de l'épisode à proposer : le plus récemment commencé, sinon celui après le dernier vu. */
     private fun nextToWatch(): Int {
-        val hist = History.all().associate { it.key to it.at }
-        var best = -1
-        var bestAt = 0L
-        var lastSeen = -1
-        episodes.forEachIndexed { i, e ->
-            val k = "e${e.id}"
-            if (Prefs.getPos(k) > 0) {
-                val at = hist[k] ?: 1L
-                if (at > bestAt) {
-                    bestAt = at; best = i
-                }
-            }
-            if (Seen.has(k)) lastSeen = i
-        }
-        return when {
-            best >= 0 -> best
-            lastSeen in 0 until episodes.size - 1 -> lastSeen + 1
-            else -> 0
-        }
+        val last = History.all().filter { it.seriesId == seriesId }.maxByOrNull { it.at }
+        return episodeToWatch(episodes.map { "e${it.id}" }, last?.key, last?.done == true, { Prefs.getPos(it) > 0 }, { Seen.has(it) })
     }
 
     private fun showMessage(msg: String, retry: Boolean) {
@@ -240,6 +222,22 @@ class SeriesActivity : BaseActivity() {
     }
 
     private fun playEpisode(pos: Int) {
-        Nav.play(this, episodePlayList(seriesId, seriesName, cover, epAdapter.items), pos)
+        // toute la série : après le dernier épisode d'une saison, on enchaîne sur la saison suivante
+        val at = episodes.indexOf(epAdapter.items.getOrNull(pos) ?: return)
+        if (at >= 0) Nav.play(this, episodePlayList(seriesId, seriesName, cover, episodes), at)
     }
+}
+
+/**
+ * Index de l'épisode à proposer : le dernier regardé s'il n'est pas fini, sinon celui qui le suit (saison suivante comprise).
+ * Un vieil épisode resté commencé dans une saison déjà passée ne compte pas.
+ */
+fun episodeToWatch(keys: List<String>, last: String?, lastDone: Boolean, started: (String) -> Boolean, seen: (String) -> Boolean): Int {
+    if (keys.isEmpty()) return 0
+    val at = keys.indexOf(last)
+    if (at >= 0) return if (lastDone) minOf(at + 1, keys.size - 1) else at
+    val lastSeen = keys.indexOfLast(seen)
+    val best = keys.indexOfLast(started)
+    if (best > lastSeen) return best
+    return if (lastSeen < 0) 0 else minOf(lastSeen + 1, keys.size - 1)
 }

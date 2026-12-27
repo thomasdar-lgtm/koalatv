@@ -11,8 +11,8 @@ android {
         applicationId = "com.koala.tv"
         minSdk = 21
         targetSdk = 34
-        versionCode = 55
-        versionName = "1.25.6"
+        versionCode = 56
+        versionName = "1.25.7"
     }
 
     signingConfigs {

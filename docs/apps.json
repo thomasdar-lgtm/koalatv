@@ -13,17 +13,17 @@
       "manifestUrl": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/manifest.json",
       "manifest": {
         "id": "com.koala.tv",
-        "version": "1.21.5",
+        "version": "1.21.6",
         "type": "web",
         "title": "KoalaTV",
         "appDescription": "Lecteur IPTV pour abonnements Xtream",
         "iconUri": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/icon.png",
         "sourceUrl": "https://github.com/thomasdar-lgtm/koalatv",
         "rootRequired": false,
-        "ipkUrl": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/KoalaTV-1.21.5.ipk",
-        "ipkSize": 1759596,
+        "ipkUrl": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/KoalaTV-1.21.6.ipk",
+        "ipkSize": 1759664,
         "ipkHash": {
-          "sha256": "cbb077f967322f77a731d51407d544582caba189a4d6fa8c2bebce2b620953b0"
+          "sha256": "0374c4a0fb2c415964d1ff76da858440c9a56c13c22e0b1318e3278faa83de28"
         }
       },
       "shortDescription": "Lecteur IPTV pour abonnements Xtream",

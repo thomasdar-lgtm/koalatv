@@ -242,13 +242,12 @@ class HomeActivity : BaseActivity() {
                 return@launch
             }
             val target: Episode = ep
-            val season = eps.filter { it.season == target.season }
             // la fiche de la série est placée sous le lecteur : le retour y mène
             startActivity(
                 Intent(this@HomeActivity, SeriesActivity::class.java)
                     .putExtra("id", e.seriesId).putExtra("name", e.seriesName).putExtra("cover", e.icon),
             )
-            Nav.play(this@HomeActivity, episodePlayList(e.seriesId, e.seriesName, e.icon, season), season.indexOf(target))
+            Nav.play(this@HomeActivity, episodePlayList(e.seriesId, e.seriesName, e.icon, eps), eps.indexOf(target))
         }
     }
 

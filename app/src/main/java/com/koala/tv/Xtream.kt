@@ -94,7 +94,7 @@ data class PlayItem(
 
 fun liveItem(it: Item) = PlayItem(it.name, Xtream.liveUrl(it.id), true, null, it.id, it.icon, num = it.num)
 
-/** Liste de lecture d'une saison : les épisodes s'enchaînent. */
+/** Liste de lecture d'une série : les épisodes et les saisons s'enchaînent. */
 fun episodePlayList(seriesId: String, seriesName: String, cover: String, eps: List<Episode>): List<PlayItem> =
     eps.map { e ->
         val label = if (e.season > 0) "S${e.season} É${e.num}" else "É${e.num}"

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.21.5';
+  var VERSION = '1.21.6';
   var SERVICE = 'luna://com.koala.tv.service/fetch';
 
   var K = {
@@ -758,10 +758,14 @@
 
   /** Liste de lecture d'une saison : les épisodes s'enchaînent. */
   function episodeList(sid, sname, icon, eps) {
-    var list = [];
-    for (var i = 0; i < eps.length; i++) {
-      var e = eps[i];
+    var list = [], n = {}, i, e;
+    for (i = 0; i < eps.length; i++) n[eps[i].season] = (n[eps[i].season] || 0) + 1;
+    var rank = {};
+    for (i = 0; i < eps.length; i++) {
+      e = eps[i];
+      rank[e.season] = (rank[e.season] || 0) + 1;
       list.push({
+        rank: 'Épisode ' + rank[e.season] + ' / ' + n[e.season], // place dans la saison
         title: sname + ' · ' + (e.season > 0 ? 'S' + e.season + ' ' : '') + 'É' + e.num + (epTitle(e, sname) ? ' · ' + epTitle(e, sname) : ''),
         url: X.url('episode', e.id, e.ext), live: false, key: 'e' + e.id, icon: icon, sid: sid, sname: sname
       });
@@ -2222,7 +2226,7 @@
       if (!h) return;
       var single = { title: h.t, url: h.u, live: false, key: h.k, icon: h.i, sid: h.sid, sname: h.sn };
       if (!h.sid) { go('player', { list: [single], index: 0 }); return; }
-      // épisode : on recharge la saison pour enchaîner les épisodes suivants
+      // épisode : on recharge la série pour enchaîner les épisodes suivants
       spinner(true);
       X.episodes(h.sid, function (err, eps) {
         spinner(false);
@@ -2236,11 +2240,9 @@
           if (!ep) { Hist.removeSeries(h.sid); screens.home.drawResume(); go('series', page); return; }
         }
         if (!ep) { go('player', { list: [single], index: 0 }); return; }
-        var season = [];
-        for (i = 0; i < eps.length; i++) if (eps[i].season === ep.season) season.push(eps[i]);
         // la fiche de la série est placée sous le lecteur : le retour y mène
         go('series', page);
-        go('player', { list: episodeList(h.sid, h.sn, h.i, season), index: season.indexOf(ep) });
+        go('player', { list: episodeList(h.sid, h.sn, h.i, eps), index: eps.indexOf(ep) });
       });
     },
     forget: function () {
@@ -3167,21 +3169,21 @@
       }
     },
     leave: function () { spinner(false); },
-    /* Index de l'épisode à proposer : le plus récemment commencé, sinon celui après le dernier vu */
+    /*
+     * Index de l'épisode à proposer : le dernier regardé s'il n'est pas fini, sinon celui qui le suit (saison suivante comprise).
+     * Un vieil épisode resté commencé dans une saison déjà passée ne compte pas.
+     */
     nextToWatch: function (eps) {
-      var best = -1, bestAt = 0, lastSeen = -1, i, k, h;
+      var i, k, h, lastSeen = -1, best = -1, cur = null;
+      for (h = 0; h < P.hist.length; h++) if (P.hist[h].sid === String(this.it.id) && (!cur || (P.hist[h].a || 0) > (cur.a || 0))) cur = P.hist[h];
       for (i = 0; i < eps.length; i++) {
         k = 'e' + eps[i].id;
-        if (P.pos[k]) {
-          var at = 1;
-          for (h = 0; h < P.hist.length; h++) if (P.hist[h].k === k) at = P.hist[h].a || 1;
-          if (at > bestAt) { bestAt = at; best = i; }
-        }
+        if (cur && cur.k === k) return cur.f ? Math.min(i + 1, eps.length - 1) : i;
         if (Seen.has(k)) lastSeen = i;
+        if (P.pos[k]) best = i;
       }
-      if (best >= 0) return best;
-      if (lastSeen >= 0 && lastSeen < eps.length - 1) return lastSeen + 1;
-      return 0;
+      if (best > lastSeen) return best;
+      return lastSeen < 0 ? 0 : Math.min(lastSeen + 1, eps.length - 1);
     },
     head: function (t, c) { $('sr-head').textContent = t; $('sr-count').textContent = c; },
     msg: function (txt) { var m = $('sr-msg'); m.textContent = txt; cls(m, 'on', !!txt); },
@@ -3201,7 +3203,9 @@
       if (this.eList.active !== (this.zone === 'eps')) this.eList.focus(this.zone === 'eps');
     },
     play: function () {
-      go('player', { list: episodeList(this.it.id, this.it.name, this.it.icon, this.eList.items), index: this.eList.idx });
+      // toute la série : après le dernier épisode d'une saison, on enchaîne sur la saison suivante
+      var at = this.eps.indexOf(this.eList.items[this.eList.idx]);
+      if (at >= 0) go('player', { list: episodeList(this.it.id, this.it.name, this.it.icon, this.eps), index: at });
     },
     /* Appui long sur un épisode : téléchargement sur le PC (l'épisode, 3, la saison, la série) ou retrait */
     epMenu: function () {
@@ -4127,7 +4131,7 @@
     showInfo: function (keep) {
       var self = this, it = this.cur();
       $('p-title').textContent = it.title;
-      $('p-pos').textContent = !it.live ? (this.list.length > 1 ? 'Épisode ' + (this.i + 1) + ' / ' + this.list.length : '') : it.num > 0 ? 'Chaîne ' + it.num : this.list.length > 1 ? (this.i + 1) + ' / ' + this.list.length : '';
+      $('p-pos').textContent = !it.live ? (this.list.length > 1 ? it.rank || '' : '') : it.num > 0 ? 'Chaîne ' + it.num : this.list.length > 1 ? (this.i + 1) + ' / ' + this.list.length : '';
       cls($('p-vod'), 'on', !it.live);
       if (!it.live) this.paintProgress();
       var epg = $('p-epg');

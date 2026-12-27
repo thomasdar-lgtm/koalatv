@@ -64,6 +64,12 @@ class ReloadTest {
         Playback.index = 0
         Playback.startAt = 0
         val sc = ActivityScenario.launch(PlayerActivity::class.java)
+        // la lecture ne démarre qu'après la vérification des autres appareils (réseau réel, 2,5 s au plus)
+        val t0 = System.currentTimeMillis()
+        while (reqs.get() == 0 && System.currentTimeMillis() - t0 < 20_000) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+            Thread.sleep(100)
+        }
         repeat(12) {
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
             Thread.sleep(150)

@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var VERSION = '1.2.0', DB = 'https://koalatv-dae7b-default-rtdb.europe-west1.firebasedatabase.app';
+  var VERSION = '1.3.0', DB = 'https://koalatv-dae7b-default-rtdb.europe-west1.firebasedatabase.app';
   // Numéros des boutons libretro
   var B = 0, Y = 1, SEL = 2, START = 3, HAUT = 4, BAS = 5, GAU = 6, DRO = 7, A = 8, X = 9, L = 10, R = 11, L2 = 12, R2 = 13;
   function m(n) { return 1 << n; }
@@ -236,7 +236,7 @@
     if (r.t) { t += ' · ' + r.t.ips + ' img/s · ' + r.t.retards + ' retard' + (r.t.retards > 1 ? 's' : '') + ' · ' + r.t.coupures + ' coupure' + (r.t.coupures > 1 ? 's' : ''); if (c === 'bon' && (r.t.retards > 30 || r.t.coupures > 2)) c = 'moyen'; }
     return [c, t.replace(/\./g, ',')];
   }
-  var LIGNES = [{ nom: 'Écran d’accueil', jeu: 'aperçu en 3D, avec des jeux d’exemple', fait: function () { if (libre.on) return; noter('aperçu accueil'); envoyer(); location.href = 'accueil/index.html'; } }, { nom: 'Tout mesurer', jeu: 'environ 3 minutes, sans rien toucher', fait: toutMesurer }].concat(JEUX.map(function (j) { return { j: j, nom: j.nom, jeu: j.jeu, fait: function () { libre(j); } }; }), [{ nom: 'Manette', jeu: 'vérifier les boutons', fait: function () { montrer('manette'); } }, { nom: 'Crédits', jeu: 'jeux et moteurs', fait: function () { montrer('cred'); } }]);
+  var LIGNES = [{ nom: 'Écran d’accueil', jeu: 'aperçu en 3D, avec le lancement et les sons', fait: function () { if (libre.on) return; noter('aperçu accueil'); envoyer(); location.href = 'accueil/index.html'; } }, { nom: 'Tout mesurer', jeu: 'environ 3 minutes, sans rien toucher', fait: toutMesurer }].concat(JEUX.map(function (j) { return { j: j, nom: j.nom, jeu: j.jeu, fait: function () { libre(j); } }; }), [{ nom: 'Manette', jeu: 'vérifier les boutons', fait: function () { montrer('manette'); } }, { nom: 'Crédits', jeu: 'jeux et moteurs', fait: function () { montrer('cred'); } }]);
   var msg = '';
   function dessiner() {
     $('sous').textContent = msg || (padVu ? 'Manette reconnue : ' + padVu.split(' | ')[0] : 'Aucune manette vue pour le moment (appuie sur un bouton)');
@@ -269,9 +269,10 @@
     });
     suite.then(function () { occupe = false; msg = stop ? 'Mesure arrêtée.' : 'Mesure terminée. Tu peux maintenant jouer à chaque jeu.'; stop = false; pos = 0; montrer('menu'); noter('--- fin'); });
   }
+  var depuis = '';
   function libre(j) {
     if (occupe || libre.on) return; libre.on = true; msg = 'Chargement de ' + j.jeu + '…'; dessiner();
-    attendre(50).then(function () { return charger(j); }).then(function (P) { touches = 0; return jouer(P, 0); }).then(function (t) { msg = ''; noter('partie ' + j.id + ' ' + JSON.stringify(t)); }).catch(function (e) { msg = 'Échec : ' + (e && e.message || e); noter('partie ' + j.id + ' ÉCHEC ' + (e && e.stack || e)); }).then(function () { libre.on = false; montrer('menu'); });
+    attendre(50).then(function () { return charger(j); }).then(function (P) { touches = 0; return jouer(P, 0); }).then(function (t) { msg = ''; noter('partie ' + j.id + ' ' + JSON.stringify(t)); }).catch(function (e) { msg = 'Échec : ' + (e && e.message || e); noter('partie ' + j.id + ' ÉCHEC ' + (e && e.stack || e)); }).then(function () { libre.on = false; if (depuis) { envoyer(); location.replace('accueil/index.html#retour=' + depuis); return; } montrer('menu'); });
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) { if (occupe) stop = true; if (partie) partie.quitter(); if (ctx) ctx.suspend(); envoyer(); } else if (ctx) ctx.resume(); });
 
@@ -281,6 +282,9 @@
     'Dizworld — Brad Smith, CC BY 4.0 (images : Sharm, KnoblePersona, bluecarrot16)', 'Varooom 3D — GValiente, tempest, Kaappis (images CC BY-NC-SA 4.0, moteur Butano zlib ; github.com/GValiente/butano)', '',
     'Moteurs libretro : Gambatte (GPL-2), FCEUmm (GPL-2), Genesis Plus GX et Snes9x (usage non commercial), mGBA (MPL-2)',
     'Affichage 3D : three.js (MIT). Sources : github.com/libretro et github.com/thomasdar-lgtm/koalatv (webos-test)', '', 'Version ' + VERSION + ' — Retour pour revenir'].join('\n');
+  // Arrivée depuis l'écran d'accueil : on joue tout de suite, puis on y retourne
+  var direct = /jouer=(\w+)/.exec(location.hash), jd = direct && JEUX.filter(function (j) { return j.id === direct[1]; })[0];
+  document.addEventListener('keydown', function () { if (ctx && ctx.state === 'suspended') ctx.resume(); });
   noter('ouverture ' + screen.width + 'x' + screen.height + ' cœurs ' + navigator.hardwareConcurrency + ' mémoire ' + navigator.deviceMemory + ' manettes ' + !!navigator.getGamepads + ' wasm ' + (typeof WebAssembly));
-  dessiner();
+  if (jd) { depuis = jd.id; ecran = 'jeu'; montrer('jeu'); $('infos').style.display = 'none'; libre(jd); } else dessiner();
 })();

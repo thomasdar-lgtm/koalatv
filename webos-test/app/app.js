@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var VERSION = '1.4.0', DB = 'https://koalatv-dae7b-default-rtdb.europe-west1.firebasedatabase.app';
+  var VERSION = '1.5.0', DB = 'https://koalatv-dae7b-default-rtdb.europe-west1.firebasedatabase.app';
   // Numéros des boutons libretro
   var B = 0, Y = 1, SEL = 2, START = 3, HAUT = 4, BAS = 5, GAU = 6, DRO = 7, A = 8, X = 9, L = 10, R = 11, L2 = 12, R2 = 13;
   function m(n) { return 1 << n; }
@@ -281,7 +281,7 @@
     'Nova the Squirrel — NovaSquirrel, GPL-3, images CC BY-NC-SA (github.com/NovaSquirrel/NovaTheSquirrel)', 'Dragon\'s Castle — © 2016 Javier Degirolmo, licence zlib',
     'Dizworld — Brad Smith, CC BY 4.0 (images : Sharm, KnoblePersona, bluecarrot16)', 'Varooom 3D — GValiente, tempest, Kaappis (images CC BY-NC-SA 4.0, moteur Butano zlib ; github.com/GValiente/butano)', '',
     'Moteurs libretro : Gambatte (GPL-2), FCEUmm (GPL-2), Genesis Plus GX et Snes9x (usage non commercial), mGBA (MPL-2)',
-    'Affichage 3D : three.js (MIT). Sources : github.com/libretro et github.com/thomasdar-lgtm/koalatv (webos-test)', '', 'Version ' + VERSION + ' — Retour pour revenir'].join('\n');
+    'Bruits de la cartouche : Kenney (CC0). Affichage 3D : three.js (MIT). Sources : github.com/libretro et github.com/thomasdar-lgtm/koalatv (webos-test)', '', 'Version ' + VERSION + ' — Retour pour revenir'].join('\n');
   // Arrivée depuis l'écran d'accueil : on joue tout de suite, puis on y retourne
   var direct = /jouer=(\w+)/.exec(location.hash), jd = direct && JEUX.filter(function (j) { return j.id === direct[1]; })[0];
   document.addEventListener('keydown', function () { if (ctx && ctx.state === 'suspended') ctx.resume(); });

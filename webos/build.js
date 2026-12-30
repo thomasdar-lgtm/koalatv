@@ -20,7 +20,7 @@ cp.execFileSync(ares, [path.join(__dirname, 'app'), path.join(__dirname, 'servic
 var built = path.join(tmp, info.id + '_' + info.version + '_all.ipk');
 
 fs.mkdirSync(DOCS, { recursive: true });
-fs.readdirSync(DOCS).forEach(function (f) { if (/\.ipk$/.test(f)) fs.unlinkSync(path.join(DOCS, f)); });
+fs.readdirSync(DOCS).forEach(function (f) { if (/^KoalaTV-.*\.ipk$/.test(f)) fs.unlinkSync(path.join(DOCS, f)); });
 var ipkName = 'KoalaTV-' + info.version + '.ipk';
 fs.copyFileSync(built, path.join(DOCS, ipkName));
 
@@ -39,8 +39,11 @@ var manifest = {
   ipkHash: { sha256: crypto.createHash('sha256').update(buf).digest('hex') }
 };
 fs.writeFileSync(path.join(DOCS, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+var autres = []; // paquet de test (webos-test/build.js)
+try { autres = [JSON.parse(fs.readFileSync(path.join(DOCS, 'test.json'), 'utf8'))]; } catch (e) { /* pas de paquet de test */ }
+var nb = 1 + autres.length;
 fs.writeFileSync(path.join(DOCS, 'apps.json'), JSON.stringify({
-  paging: { page: 1, count: 1, maxPage: 1, itemsTotal: 1 },
+  paging: { page: 1, count: nb, maxPage: 1, itemsTotal: nb },
   packages: [{
     id: info.id,
     title: info.title,
@@ -50,7 +53,7 @@ fs.writeFileSync(path.join(DOCS, 'apps.json'), JSON.stringify({
     shortDescription: 'Lecteur IPTV pour abonnements Xtream',
     category: 'multimedia',
     pool: 'main'
-  }]
+  }].concat(autres)
 }, null, 2) + '\n');
 fs.writeFileSync(path.join(DOCS, '.nojekyll'), '');
 fs.writeFileSync(path.join(DOCS, 'index.html'),

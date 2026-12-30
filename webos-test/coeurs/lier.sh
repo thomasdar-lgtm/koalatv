@@ -1,8 +1,0 @@
-cd /home/claude/coeurs; mkdir -p sortie; H=$(find libretro-fceumm -name libretro.h | head -1); cp $H .
-emcc -O3 -I. -c fe.c -o fe.o || exit 1
-l(){ N=$1; shift; emcc -O3 fe.o "$@" -o sortie/$N.js -s SINGLE_FILE=1 -s MODULARIZE=1 -s EXPORT_NAME=coeur_$N -s ALLOW_MEMORY_GROWTH=1 -s INITIAL_MEMORY=67108864 -s ENVIRONMENT=web,node -s ERROR_ON_UNDEFINED_SYMBOLS=0 -s EXPORTED_FUNCTIONS=_malloc,_free -s EXPORTED_RUNTIME_METHODS=HEAPU8,HEAP16,allocateUTF8 -s TOTAL_STACK=2097152 $X 2> $N.lien; echo "$N $? $(stat -c %s sortie/$N.js) $(grep -c undefined $N.lien)"; }
-cp libretro-fceumm/fceumm_libretro_emscripten.bc fceumm.a; cp gambatte-libretro/gambatte_libretro_emscripten.bc gambatte.a; cp Genesis-Plus-GX/genesis_plus_gx_libretro_emscripten.bc gpgx.a; cp snes9x/libretro/snes9x_libretro_emscripten.bc snes9x.a; file *.a | cut -c1-80
-commun(){ N=$1; C=$2; mkdir -p com_$N; for f in compat/compat_strl compat/compat_posix_string compat/fopen_utf8 encodings/encoding_utf encodings/encoding_crc32 file/file_path file/file_path_io streams/file_stream streams/file_stream_transforms streams/rinflate string/stdstring time/rtime vfs/vfs_implementation; do S=$C/$f.c; [ -f $S ] || S=$(find . -path "*libretro-common/$f.c" | head -1); [ -f "$S" ] && { emcc -O3 -I$C/include -c $S -o com_$N/$(basename $f).o 2>>com.log || rm -f com_$N/$(basename $f).o; }; done; ls com_$N/*.o; }
-G=$(commun gambatte gambatte-libretro/libgambatte/libretro-common); F=$(commun fceumm libretro-fceumm/src/drivers/libretro/libretro-common); P=$(commun gpgx Genesis-Plus-GX/libretro/libretro-common); S9="$(ls com_fceumm/*.o | grep -v compat_strl)"
-l mgba mg/mgba_libretro.a
-grep -h undefined *.lien | sort | uniq | head -20

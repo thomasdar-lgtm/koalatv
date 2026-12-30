@@ -39,8 +39,8 @@ var manifest = {
   ipkHash: { sha256: crypto.createHash('sha256').update(buf).digest('hex') }
 };
 fs.writeFileSync(path.join(DOCS, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-var autres = []; // paquet de test (webos-test/build.js)
-try { autres = [JSON.parse(fs.readFileSync(path.join(DOCS, 'test.json'), 'utf8'))]; } catch (e) { /* pas de paquet de test */ }
+var autres = []; // autre appli (Koalarcade Rétro, fabriqué par koalarcade/tv/appli/paquet.js)
+try { autres = [JSON.parse(fs.readFileSync(path.join(DOCS, 'arcade.json'), 'utf8'))]; } catch (e) { /* pas de autre appli */ }
 var nb = 1 + autres.length;
 fs.writeFileSync(path.join(DOCS, 'apps.json'), JSON.stringify({
   paging: { page: 1, count: nb, maxPage: 1, itemsTotal: nb },

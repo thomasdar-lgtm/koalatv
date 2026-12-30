@@ -6,7 +6,6 @@ on:
     paths-ignore:
       - 'docs/**'
       - 'webos/**'
-      - 'webos-test/**'
       - 'brand/**'
   workflow_dispatch:
 

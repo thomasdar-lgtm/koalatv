@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var VERSION = '1.6.0', DB = 'https://koalatv-dae7b-default-rtdb.europe-west1.firebasedatabase.app';
+  var VERSION = '1.7.0', DB = 'https://koalatv-dae7b-default-rtdb.europe-west1.firebasedatabase.app';
   // Numéros des boutons libretro
   var B = 0, Y = 1, SEL = 2, START = 3, HAUT = 4, BAS = 5, GAU = 6, DRO = 7, A = 8, X = 9, L = 10, R = 11, L2 = 12, R2 = 13;
   function m(n) { return 1 << n; }

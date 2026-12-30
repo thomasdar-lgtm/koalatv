@@ -5,17 +5,17 @@
   "manifestUrl": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/manifest-test.json",
   "manifest": {
     "id": "com.koala.arcade.test",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "type": "web",
     "title": "Koalarcade Test",
     "appDescription": "Mesure de vitesse des émulateurs sur la TV",
     "iconUri": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/icon-test.png",
     "sourceUrl": "https://github.com/thomasdar-lgtm/koalatv",
     "rootRequired": false,
-    "ipkUrl": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/KoalarcadeTest-1.5.0.ipk",
-    "ipkSize": 9654424,
+    "ipkUrl": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/KoalarcadeTest-1.6.0.ipk",
+    "ipkSize": 9654730,
     "ipkHash": {
-      "sha256": "9fb90bfb686c0ab23a3f0459addb163f2e07680ae33ef4142a66241caee2ffaa"
+      "sha256": "8020fda86a011dd0d09f352a9c1989787fb7658d8eec84d3b231297cfbd2e642"
     }
   },
   "shortDescription": "Mesure de vitesse des émulateurs sur la TV",

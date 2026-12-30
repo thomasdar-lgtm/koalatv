@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var VERSION = '1.0.0', DB = 'https://koalatv-dae7b-default-rtdb.europe-west1.firebasedatabase.app';
+  var VERSION = '1.1.0', DB = 'https://koalatv-dae7b-default-rtdb.europe-west1.firebasedatabase.app';
   // Numéros des boutons libretro
   var B = 0, Y = 1, SEL = 2, START = 3, HAUT = 4, BAS = 5, GAU = 6, DRO = 7, A = 8, X = 9, L = 10, R = 11, L2 = 12, R2 = 13;
   function m(n) { return 1 << n; }
@@ -156,7 +156,7 @@
   }
 
   /* ---------- Commandes ---------- */
-  var touches = 0, dernier = {}, padAvant = {}, padVu = '', padActif = 0;
+  var touches = 0, dernier = {}, padAvant = { r: -1 }, padVu = '', padActif = 0;
   var CLAV = { 37: GAU, 38: HAUT, 39: DRO, 40: BAS, 13: A, 403: B, 404: START, 405: SEL, 406: Y };
   function pads() { try { return Array.prototype.filter.call(navigator.getGamepads ? navigator.getGamepads() : [], function (p) { return p && p.connected; }); } catch (e) { return []; } }
   var STD = [B, A, Y, X, L, R, L2, R2, SEL, START, -1, -1, HAUT, BAS, GAU, DRO];
@@ -236,7 +236,7 @@
     if (r.t) { t += ' · ' + r.t.ips + ' img/s · ' + r.t.retards + ' retard' + (r.t.retards > 1 ? 's' : '') + ' · ' + r.t.coupures + ' coupure' + (r.t.coupures > 1 ? 's' : ''); if (c === 'bon' && (r.t.retards > 30 || r.t.coupures > 2)) c = 'moyen'; }
     return [c, t.replace(/\./g, ',')];
   }
-  var LIGNES = [{ nom: 'Tout mesurer', jeu: 'environ 3 minutes, sans rien toucher', fait: toutMesurer }].concat(JEUX.map(function (j) { return { j: j, nom: j.nom, jeu: j.jeu, fait: function () { libre(j); } }; }), [{ nom: 'Manette', jeu: 'vérifier les boutons', fait: function () { montrer('manette'); } }, { nom: 'Crédits', jeu: 'jeux et moteurs', fait: function () { montrer('cred'); } }]);
+  var LIGNES = [{ nom: 'Écran d’accueil', jeu: 'aperçu en 3D, avec des jeux d’exemple', fait: function () { if (libre.on) return; noter('aperçu accueil'); envoyer(); location.href = 'accueil/index.html'; } }, { nom: 'Tout mesurer', jeu: 'environ 3 minutes, sans rien toucher', fait: toutMesurer }].concat(JEUX.map(function (j) { return { j: j, nom: j.nom, jeu: j.jeu, fait: function () { libre(j); } }; }), [{ nom: 'Manette', jeu: 'vérifier les boutons', fait: function () { montrer('manette'); } }, { nom: 'Crédits', jeu: 'jeux et moteurs', fait: function () { montrer('cred'); } }]);
   var msg = '';
   function dessiner() {
     $('sous').textContent = msg || (padVu ? 'Manette reconnue : ' + padVu.split(' | ')[0] : 'Aucune manette vue pour le moment (appuie sur un bouton)');
@@ -259,7 +259,7 @@
     JEUX.forEach(function (j, i) {
       suite = suite.then(function () {
         if (stop) return;
-        pos = i + 1; msg = 'Mesure ' + (i + 1) + ' sur ' + JEUX.length + ' : ' + j.nom + '…'; montrer('menu');
+        pos = i + 2; msg = 'Mesure ' + (i + 1) + ' sur ' + JEUX.length + ' : ' + j.nom + '…'; montrer('menu');
         var v, P;
         return attendre(100).then(function () { return charger(j); }).then(function (p) { P = p; return vitesse(P); }).then(function (x) { v = x; return v && jouer(P, 10000); }).then(function (t) {
           if (!v || stop) return;
@@ -280,7 +280,7 @@
     'Nova the Squirrel — NovaSquirrel, GPL-3, images CC BY-NC-SA (github.com/NovaSquirrel/NovaTheSquirrel)', 'Dragon\'s Castle — © 2016 Javier Degirolmo, licence zlib',
     'Dizworld — Brad Smith, CC BY 4.0 (images : Sharm, KnoblePersona, bluecarrot16)', 'Varooom 3D — GValiente, tempest, Kaappis (images CC BY-NC-SA 4.0, moteur Butano zlib ; github.com/GValiente/butano)', '',
     'Moteurs libretro : Gambatte (GPL-2), FCEUmm (GPL-2), Genesis Plus GX et Snes9x (usage non commercial), mGBA (MPL-2)',
-    'Sources : github.com/libretro et github.com/thomasdar-lgtm/koalatv (webos-test)', '', 'Version ' + VERSION + ' — Retour pour revenir'].join('\n');
+    'Affichage 3D : three.js (MIT). Sources : github.com/libretro et github.com/thomasdar-lgtm/koalatv (webos-test)', '', 'Version ' + VERSION + ' — Retour pour revenir'].join('\n');
   noter('ouverture ' + screen.width + 'x' + screen.height + ' cœurs ' + navigator.hardwareConcurrency + ' mémoire ' + navigator.deviceMemory + ' manettes ' + !!navigator.getGamepads + ' wasm ' + (typeof WebAssembly));
   dessiner();
 })();

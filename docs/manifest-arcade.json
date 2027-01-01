@@ -1,15 +1,15 @@
 {
   "id": "com.koala.arcade",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "web",
   "title": "Koalarcade Rétro",
   "appDescription": "Tes jeux rétro sur la TV, envoyés depuis Koalarcade",
   "iconUri": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/icon-arcade.png",
   "sourceUrl": "https://github.com/thomasdar-lgtm/koalarcade",
   "rootRequired": false,
-  "ipkUrl": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/KoalarcadeRetro-1.1.0.ipk",
-  "ipkSize": 5589628,
+  "ipkUrl": "https://raw.githubusercontent.com/thomasdar-lgtm/koalatv/main/docs/KoalarcadeRetro-1.1.1.ipk",
+  "ipkSize": 5666614,
   "ipkHash": {
-    "sha256": "b630f8b9aecfac21c94320fa59edf6ac41981f50f8938fb6973d9006b8594c2c"
+    "sha256": "5c03e68a61c97f2d11a51402b9901be9a726fbe9b36685a10481fa0c52f11475"
   }
 }

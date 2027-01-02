@@ -1,0 +1,431 @@
+===== lgmycqbjxr 1.21.8 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+09:26:53 reprendre : série {"sn":"|FR| Moi, quand je me réincarne en Slime (2018)","ep":"|FR| Moi, quand je me réincarne en Slime (2018) · S3 É6","fini":false,"p":623,"d":1470,"dernier":false,"episodes":97,"retirée":false}
+09:26:53 reprendre : série {"sn":"|FR| The Walking Dead (2010)","ep":"|FR| The Walking Dead (2010) · S3 É8 · Une vie de souffrance","fini":true,"p":0,"d":0,"dernier":false,"episodes":177,"retirée":false}
+09:28:27 redirection du serveur {"autreHote":true,"port":"9170","params":["token"],"expire":{},"longueur":98}
+09:28:27 pistes du fichier {"audio":1,"text":0,"dur":5397,"Mo":2444,"detail":["1:fre:(2020) La Pat' Patrouille : mission dino - 1080p:V_MPEG4/ISO/AVC:1920x1080","2:fre:Français:A_AC3:2ch:192k"]}
+09:28:27 abonnement {"mediaId":"_0BY69i1xRS9Eml"}
+09:28:27 media.subscribe → {"mediaId":"_0BY69i1xRS9Eml","subscribe":true}
+09:28:27 media.subscribe ← {"subscription":true}
+09:28:27 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_0BY69i1xRS9Eml"}
+09:28:28 media.subscribe ← {"resourceInfo":{"context":"_0BY69i1xRS9Eml","resourceList":[{"type":"VDEC","portNumber":3},{"type":"ADEC","portNumber":0}],"mediaId":"_0BY69i1xRS9Eml"}}
+
+09:28:28 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":2,"remainingTime":2,"percent":20,"mediaId":"_0BY69i1xRS9Eml"}}
+
+09:28:28 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_0BY69i1xRS9Eml"}}
+
+09:28:28 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_0BY69i1xRS9Eml"}}
+
+09:28:28 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":true,"startDate":-1,"rotation":0,"programInfo":[{"duration":5397440,"numAudioTracks":1,"audioTrackInfo":[{"sampleRate":48,"channels":2,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"H264","trackId":-1,"width":1920,"height":1080,"frameRate":23.9760246,"level":4,"profile":"high","adaptationSetId":-1,"orgCodec":"H264","periodStart":-1}],"numSubtitleTracks":0,"subtitleTrackInfo":""}],"mediaId":"_0BY69i1xRS9Eml"}}
+
+09:28:28 vidéo chargée {"bridge":true,"mediaId":"_0BY69i1xRS9Eml","textTracks":0,"audioTracks":1,"src":".mkv"}
+09:28:28 lecture {"t":0,"réserve":9,"depuis":2}
+09:33:30 lecture {"t":302,"réserve":29,"depuis":304}
+09:38:30 lecture {"t":602,"réserve":29,"depuis":604}
+09:43:32 lecture {"t":904,"réserve":29,"depuis":906}
+09:48:34 lecture {"t":1206,"réserve":29,"depuis":1208}
+09:53:36 lecture {"t":1508,"réserve":29,"depuis":1510}
+09:58:38 lecture {"t":1810,"réserve":29,"depuis":1812}
+10:01:02 flux interrompu {"t":1950,"réserve":30,"depuis":1956}
+10:03:40 lecture {"t":1950,"réserve":30,"depuis":2114}
+10:08:40 lecture {"t":2250,"réserve":29,"depuis":2414}
+10:13:42 lecture {"t":2552,"réserve":30,"depuis":2716}
+10:18:44 lecture {"t":2854,"réserve":29,"depuis":3018}
+10:23:46 lecture {"t":3156,"réserve":29,"depuis":3320}
+10:28:48 lecture {"t":3458,"réserve":30,"depuis":3622}
+10:33:50 lecture {"t":3760,"réserve":29,"depuis":3924}
+10:38:52 lecture {"t":4062,"réserve":29,"depuis":4226}
+10:43:54 lecture {"t":4364,"réserve":30,"depuis":4528}
+10:48:56 lecture {"t":4666,"réserve":30,"depuis":4830}
+10:53:58 lecture {"t":4968,"réserve":29,"depuis":5132}
+10:59:00 lecture {"t":5270,"réserve":29,"depuis":5434}
+11:01:09 media.subscribe ← {"serviceName":"com.webos.pipeline._0BY69i1xRS9Eml","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._0BY69i1xRS9Eml is not running."}
+11:02:06 redirection du serveur {"autreHote":true,"port":"9170","params":["token"],"expire":{},"longueur":98}
+11:02:06 pistes du fichier {"audio":1,"text":0,"dur":2638,"Mo":1256,"detail":["1:eng:1080p WEB-DL US:V_MPEG4/ISO/AVC:1920x1080","2:fre:FR EAC3 2.0:A_AC3:2ch:192k"]}
+11:02:06 media.unsubscribe → {"mediaId":"_0BY69i1xRS9Eml"}
+11:02:06 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_0BY69i1xRS9Eml"}
+11:02:06 abonnement {"mediaId":"_LQCcY2Qqu4ji3a"}
+11:02:06 media.subscribe → {"mediaId":"_LQCcY2Qqu4ji3a","subscribe":true}
+11:02:06 media.subscribe ← {"subscription":true}
+11:02:06 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_LQCcY2Qqu4ji3a"}
+11:02:07 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":0,"remainingTime":0,"percent":0,"mediaId":"_LQCcY2Qqu4ji3a"}}
+
+11:02:07 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":0,"remainingTime":0,"percent":0,"mediaId":"_LQCcY2Qqu4ji3a"}}
+
+11:02:07 media.subscribe ← {"resourceInfo":{"context":"_LQCcY2Qqu4ji3a","resourceList":[{"type":"VDEC","portNumber":3},{"type":"ADEC","portNumber":0}],"mediaId":"_LQCcY2Qqu4ji3a"}}
+
+11:02:07 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_LQCcY2Qqu4ji3a"}}
+
+11:02:08 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":true,"startDate":-1,"rotation":0,"programInfo":[{"duration":2637945,"numAudioTracks":1,"audioTrackInfo":[{"sampleRate":48,"channels":2,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"H264","trackId":-1,"width":1920,"height":1080,"frameRate":23.9760246,"level":4,"profile":"high","adaptationSetId":-1,"orgCodec":"H264","periodStart":-1}],"numSubtitleTracks":0,"subtitleTrackInfo":""}],"mediaId":"_LQCcY2Qqu4ji3a"}}
+
+11:02:08 vidéo chargée {"bridge":true,"mediaId":"_LQCcY2Qqu4ji3a","textTracks":0,"audioTracks":1,"src":".mkv"}
+11:04:01 lecture {"t":113,"réserve":30,"depuis":116}
+11:06:16 attente {"t":237,"dur":2638,"réserve":40,"depuis":250}
+11:06:24 flux interrompu {"t":233,"réserve":69,"depuis":258}
+11:14:19 lecture {"t":234,"réserve":68,"depuis":734}
+11:19:21 lecture {"t":536,"réserve":29,"depuis":1036}
+11:24:23 lecture {"t":838,"réserve":29,"depuis":1338}
+11:29:25 lecture {"t":1140,"réserve":29,"depuis":1640}
+11:34:27 lecture {"t":1442,"réserve":29,"depuis":1942}
+11:39:29 lecture {"t":1744,"réserve":29,"depuis":2244}
+11:44:31 lecture {"t":2046,"réserve":29,"depuis":2546}
+11:49:33 lecture {"t":2348,"réserve":29,"depuis":2848}
+11:54:24 media.subscribe ← {"serviceName":"com.webos.pipeline._LQCcY2Qqu4ji3a","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._LQCcY2Qqu4ji3a is not running."}
+11:55:34 chapitres ["5362:Credits"]
+11:55:34 redirection du serveur {"autreHote":true,"port":"9170","params":["token"],"expire":{},"longueur":98}
+11:55:34 pistes du fichier {"audio":2,"text":0,"dur":5401,"Mo":2998,"detail":["1:und:V_MPEG4/ISO/AVC:1920x1080","2:fre:A_AC3:2ch:192k","2:eng:A_AC3:6ch:448k"]}
+11:55:34 media.unsubscribe → {"mediaId":"_LQCcY2Qqu4ji3a"}
+11:55:34 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_LQCcY2Qqu4ji3a"}
+11:55:34 abonnement {"mediaId":"_0kWIDb1KOEp7Dc"}
+11:55:34 media.subscribe → {"mediaId":"_0kWIDb1KOEp7Dc","subscribe":true}
+11:55:34 media.subscribe ← {"subscription":true}
+11:55:34 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_0kWIDb1KOEp7Dc"}
+11:55:34 lecture {"t":0,"réserve":0,"depuis":1}
+11:55:34 media.subscribe ← {"resourceInfo":{"context":"_0kWIDb1KOEp7Dc","resourceList":[{"type":"VDEC","portNumber":3},{"type":"ADEC","portNumber":0}],"mediaId":"_0kWIDb1KOEp7Dc"}}
+
+11:55:34 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":2,"remainingTime":2,"percent":20,"mediaId":"_0kWIDb1KOEp7Dc"}}
+
+11:55:34 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_0kWIDb1KOEp7Dc"}}
+
+11:55:34 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_0kWIDb1KOEp7Dc"}}
+
+11:55:34 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":true,"startDate":-1,"rotation":0,"programInfo":[{"duration":5400768,"numAudioTracks":2,"audioTrackInfo":[{"sampleRate":48,"channels":2,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"H264","trackId":-1,"width":1920,"height":1080,"frameRate":23.9760246,"level":4,"profile":"high","adaptationSetId":-1,"orgCodec":"H264","periodStart":-1}],"numSubtitleTracks":0,"subtitleTrackInfo":""}],"mediaId":"_0kWIDb1KOEp7Dc"}}
+
+11:55:34 vidéo chargée {"bridge":true,"mediaId":"_0kWIDb1KOEp7Dc","textTracks":0,"audioTracks":2,"src":".mkv"}
+11:56:02 erreur lecture {"code":2,"msg":""}
+11:56:02 media.subscribe ← {"serviceName":"com.webos.pipeline._0kWIDb1KOEp7Dc","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._0kWIDb1KOEp7Dc is not running."}
+11:56:03 media.unsubscribe → {"mediaId":"_0kWIDb1KOEp7Dc"}
+11:56:03 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_0kWIDb1KOEp7Dc"}
+11:56:03 abonnement {"mediaId":"_LSYRfU2dUMWzTv"}
+11:56:03 media.subscribe → {"mediaId":"_LSYRfU2dUMWzTv","subscribe":true}
+11:56:03 media.subscribe ← {"subscription":true}
+11:56:03 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_LSYRfU2dUMWzTv"}
+11:56:03 media.subscribe ← {"resourceInfo":{"context":"_LSYRfU2dUMWzTv","resourceList":[{"type":"VDEC","portNumber":3},{"type":"ADEC","portNumber":0}],"mediaId":"_LSYRfU2dUMWzTv"}}
+
+11:56:03 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_LSYRfU2dUMWzTv"}}
+
+11:56:03 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_LSYRfU2dUMWzTv"}}
+
+11:56:03 media.subscribe ← {"videoInfo":{"vdec_ch":3,"width":1920,"height":1080,"frameRate":23.976023976023978,"mode3D":"2d","parWidth":1,"parHeight":1,"scanType":"progressive","path":"network","LRType":-1,"bitRate":4656856,"afd":16,"rotation":0,"codec":"video\/x-h264","userData":"(null)","storeDemo8k":0,"aspectRatio":"16:9","pixelAspectRatio":"1:1","scalerFeedingFrameRate":-1,"captionExist":false,"actual3D":"2d","hdrType":"none","mediaId":"_LSYRfU2dUMWzTv"}}
+
+11:56:03 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":true,"startDate":-1,"rotation":0,"programInfo":[{"duration":5400768,"numAudioTracks":2,"audioTrackInfo":[{"sampleRate":48,"channels":2,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"H264","trackId":-1,"width":1920,"height":1080,"frameRate":23.9760246,"level":4,"profile":"high","adaptationSetId":-1,"orgCodec":"H264","periodStart":-1}],"numSubtitleTracks":0,"subtitleTrackInfo":""}],"mediaId":"_LSYRfU2dUMWzTv"}}
+
+11:56:03 vidéo chargée {"bridge":true,"mediaId":"_LSYRfU2dUMWzTv","textTracks":0,"audioTracks":2,"src":".mkv"}
+11:56:03 attente {"t":27,"dur":5401,"réserve":0,"depuis":1}
+12:00:36 lecture {"t":292,"réserve":30,"depuis":273}
+12:02:21 flux interrompu {"t":395,"réserve":29,"depuis":378}
+12:22:48 lecture {"t":395,"réserve":29,"depuis":1605}
+12:27:50 lecture {"t":697,"réserve":29,"depuis":1907}
+12:32:52 lecture {"t":999,"réserve":29,"depuis":2209}
+12:37:54 lecture {"t":1301,"réserve":29,"depuis":2511}
+12:42:56 lecture {"t":1603,"réserve":29,"depuis":2813}
+12:47:56 lecture {"t":1903,"réserve":29,"depuis":3113}
+12:52:58 lecture {"t":2205,"réserve":29,"depuis":3415}
+12:58:00 lecture {"t":2507,"réserve":29,"depuis":3717}
+13:03:02 lecture {"t":2809,"réserve":29,"depuis":4019}
+13:08:04 lecture {"t":3111,"réserve":29,"depuis":4321}
+13:13:06 lecture {"t":3413,"réserve":29,"depuis":4623}
+13:18:08 lecture {"t":3715,"réserve":29,"depuis":4925}
+13:23:10 lecture {"t":4017,"réserve":29,"depuis":5227}
+13:28:12 lecture {"t":4319,"réserve":29,"depuis":5529}
+13:33:14 lecture {"t":4621,"réserve":29,"depuis":5831}
+13:38:16 lecture {"t":4923,"réserve":29,"depuis":6133}
+13:43:18 lecture {"t":5225,"réserve":29,"depuis":6435}
+13:46:14 media.subscribe ← {"serviceName":"com.webos.pipeline._LSYRfU2dUMWzTv","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._LSYRfU2dUMWzTv is not running."}
+===== arcmyd4hg5n koalarcade-tv 1.1.0 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+16:03:22 ouverture
+16:03:24 place : 2 Mo sur 150, protégé false, sûr true
+16:03:25 stockage : /media/internal/koalarcade, 3365 Mo libres, 50 jeux ; /media/internal/koalarcade ok, /media/developer/temp/koalarcade ENOENT, /media/cryptofs/apps/usr/palm/koalarcade ENOENT, /media/developer/apps/usr/palm/services/com.koala.arcade.service/koalarcade ok, /tmp/koalarcade ok
+16:03:26 puce Mali-G510, 50 jeux
+16:03:29 manette DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6), 17 boutons, standard
+16:03:38 niveau 0 : 16.7 ms par image, 95 % sous 133.3, pire 183, ratées 27 ; calcul 7.6 ms, pire 27
+16:03:42 niveau 0 : 16.7 ms par image, 95 % sous 33.4, pire 183, ratées 7 ; calcul 4.1 ms, pire 55
+16:06:43 écran quitté (blur) : bouton inconnu
+16:06:47 touche 461 avec le bouton 1
+16:06:49 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 67, ratées 2 ; calcul 2.4 ms, pire 52
+16:06:51 lancement gba
+16:06:52 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 33, ratées 3 ; calcul 4.3 ms, pire 208
+16:06:53 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 50, ratées 2 ; calcul 2.6 ms, pire 50
+16:06:55 jeu prêt gba en 904 ms, pile 131072, reprise false
+16:06:59 retour en arrière coupé : 8.6 + 5.2 ms
+16:07:02 touche 13 avec le bouton 7
+16:07:12 écran quitté (blur) : bouton 9 il y a 555 ms
+16:07:17 écran quitté (blur) : bouton 9 il y a 245 ms
+16:07:25 touche 461 avec le bouton 1
+16:07:27 touche 13 avec le bouton 2
+16:07:32 touche 37 avec le bouton 6
+16:07:39 touche 13 avec le bouton 11
+16:07:40 partie gba {"s":44,"retards":250,"rapide":272,"recul":118,"film":{"n":0,"max":95,"cher":5.18,"arret":true},"rendu":"net","codes":0,"son":{"coupures":6,"sauts":0,"vides":0,"avance":200,"dispo":0,"vitesse":0.9983,"fil":true,"taux":48000,"latence":136,"ips":59.73,"per":16.7},"calcul":7.5,"change":false}
+16:07:40 envoi a jour
+16:07:41 niveau 1 : 16.7 ms par image, 95 % sous 33.3, pire 100, ratées 6 ; calcul 6.2 ms, pire 238
+16:07:42 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 2.6 ms, pire 11
+16:08:05 bouton Verrouiller l’accélération = 6
+16:08:34 touche 461 avec le bouton 1
+16:08:48 touche 13 avec le bouton 1
+16:08:48 lancement gba
+16:08:49 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 50, ratées 3 ; calcul 3.5 ms, pire 149
+16:08:51 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 1.5 ms, pire 3
+16:08:53 jeu prêt gba en 1029 ms, pile 131072, reprise true
+16:09:03 retour en arrière coupé : 8.3 + 5.9 ms
+16:09:04 touche 461 avec le bouton 1
+16:09:06 partie gba {"s":13,"retards":128,"rapide":213,"recul":0,"film":{"n":0,"max":95,"cher":5.95,"arret":true},"rendu":"net","codes":0,"son":{"coupures":0,"sauts":0,"vides":0,"avance":80,"dispo":0,"vitesse":1.0005,"fil":true,"taux":48000,"latence":128,"ips":59.73,"per":16.7},"calcul":5.18,"change":false}
+16:09:06 envoi a jour
+16:12:02 écran quitté (blur) : bouton 0 il y a 176624 ms
+16:25:09 niveau 1 : 16.7 ms par image, 95 % sous 33.3, pire 133, ratées 5 ; calcul 2.5 ms, pire 59
+===== arcmyd5a2gw koalarcade-tv 1.1.0 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+16:25:37 ouverture
+16:25:38 place : 2 Mo sur 150, protégé false, sûr true
+16:25:39 stockage : /media/internal/koalarcade, 3365 Mo libres, 50 jeux ; /media/internal/koalarcade ok, /media/developer/temp/koalarcade ENOENT, /media/cryptofs/apps/usr/palm/koalarcade ENOENT, /media/developer/apps/usr/palm/services/com.koala.arcade.service/koalarcade ok, /tmp/koalarcade ok
+16:25:40 puce Mali-G510, 50 jeux
+16:25:40 manette DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6), 17 boutons, standard
+===== arcmyd5aqb0 koalarcade-tv 1.1.1 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+16:26:08 ouverture
+16:26:08 place : 2 Mo sur 150, protégé false, sûr true
+16:26:09 stockage : /media/internal/koalarcade, 3364 Mo libres, 50 jeux ; /media/internal/koalarcade ok, /media/developer/temp/koalarcade ENOENT, /media/cryptofs/apps/usr/palm/koalarcade ENOENT, /media/developer/apps/usr/palm/services/com.koala.arcade.service/koalarcade ok, /tmp/koalarcade ok
+16:26:10 puce Mali-G510, 50 jeux
+16:26:11 manette DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6), 17 boutons, standard
+16:26:23 50 boîtes habillées en 13859 ms, fil séparé true, pire image 50 ms
+16:29:13 écran quitté (blur) : bouton inconnu
+===== arcmyd5pfv9 koalarcade-tv 1.1.2 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+16:37:34 ouverture
+16:37:35 place : 2 Mo sur 150, protégé false, sûr true
+16:37:36 stockage : /media/internal/koalarcade, 3364 Mo libres, 50 jeux ; /media/internal/koalarcade ok, /media/developer/temp/koalarcade ENOENT, /media/cryptofs/apps/usr/palm/koalarcade ENOENT, /media/developer/apps/usr/palm/services/com.koala.arcade.service/koalarcade ok, /tmp/koalarcade ok
+16:37:54 50 boîtes prêtes en 19552 ms, dont 50 dessinées
+16:37:55 puce Mali-G510, 50 jeux
+16:37:57 manette DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6), 17 boutons, standard
+16:37:59 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 5.1 ms, pire 11
+16:38:02 lancement gba
+16:38:03 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 33, ratées 1 ; calcul 3.1 ms, pire 30
+16:38:04 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 83, ratées 1 ; calcul 2.7 ms, pire 88
+16:38:06 jeu prêt gba en 1147 ms, pile 131072, reprise true
+===== arcmyd5qcyg koalarcade-tv 1.1.2 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+16:38:17 ouverture
+16:38:18 place : 6 Mo sur 150, protégé false, sûr true
+16:38:18 stockage : /media/internal/koalarcade, 3364 Mo libres, 50 jeux ; /media/internal/koalarcade ok, /media/developer/temp/koalarcade ENOENT, /media/cryptofs/apps/usr/palm/koalarcade ENOENT, /media/developer/apps/usr/palm/services/com.koala.arcade.service/koalarcade ok, /tmp/koalarcade ok
+16:38:19 50 boîtes prêtes en 1705 ms, dont 0 dessinées
+16:38:20 puce Mali-G510, 50 jeux
+16:38:21 manette DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6), 17 boutons, standard
+16:38:23 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 4.5 ms, pire 23
+16:38:25 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 50, ratées 3 ; calcul 3.9 ms, pire 23
+16:38:27 touche 461 avec le bouton 1
+16:38:29 touche 13 avec le bouton 0
+16:38:29 touche 39 avec le bouton 0
+16:38:30 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 2.8 ms, pire 6
+16:38:31 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 2.9 ms, pire 10
+16:38:33 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 1.9 ms, pire 6
+16:38:35 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 1.9 ms, pire 7
+16:38:36 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 2.0 ms, pire 6
+16:38:40 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 2.7 ms, pire 14
+16:38:41 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 2.4 ms, pire 7
+16:38:43 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 2.6 ms, pire 8
+16:39:24 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 2.9 ms, pire 9
+16:41:05 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 33, ratées 1 ; calcul 2.7 ms, pire 10
+16:41:07 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 3.0 ms, pire 7
+16:41:09 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 2.7 ms, pire 10
+16:41:10 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 2.9 ms, pire 8
+16:41:12 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 2.3 ms, pire 7
+16:41:13 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 2.3 ms, pire 5
+16:41:15 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 2.5 ms, pire 7
+16:41:16 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 2.3 ms, pire 5
+16:41:18 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 2.1 ms, pire 6
+16:41:19 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 3.1 ms, pire 8
+16:41:21 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 3.3 ms, pire 7
+16:41:23 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 3.0 ms, pire 7
+16:44:19 écran quitté (blur) : bouton 0 il y a 349981 ms
+17:45:52 écran quitté (blur) : bouton 0 il y a 4043256 ms
+17:54:43 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 50, ratées 2 ; calcul 4.1 ms, pire 46
+17:54:44 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 2.7 ms, pire 8
+17:57:43 écran quitté (blur) : bouton 0 il y a 4753950 ms
+===== lgmydamr9i 1.21.8 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+18:55:28 reprendre : série {"sn":"|FR| Moi, quand je me réincarne en Slime (2018)","ep":"|FR| Moi, quand je me réincarne en Slime (2018) · S3 É6","fini":false,"p":623,"d":1470,"dernier":false,"episodes":97,"retirée":false}
+18:55:28 reprendre : série {"sn":"|FR| The Walking Dead (2010)","ep":"|FR| The Walking Dead (2010) · S3 É8 · Une vie de souffrance","fini":true,"p":0,"d":0,"dernier":false,"episodes":177,"retirée":false}
+18:56:09 chapitres ["0:Scene 1","359:Credits","370:Scene 2"]
+18:56:09 redirection du serveur {"autreHote":true,"port":"9169","params":["token"],"expire":{},"longueur":99}
+18:56:09 pistes du fichier {"audio":4,"text":4,"dur":372,"Mo":210,"detail":["1:und:V_MPEG4/ISO/AVC:1920x1080:5351k","2:fre:European:A_AC3:6ch:256k","2:fre:European (Descriptive):A_AC3:2ch:125k","2:eng:VO:A_AC3:6ch:768k","2:eng:Descriptive (VO):A_AC3:2ch:125k","17:fre:forced:European (Forced):S_TEXT/UTF8:0k:1 st:lus 1:index 1","17:fre:European:S_TEXT/UTF8:0k:40 st:lus 40:index 40","17:fre:European - SDH:S_TEXT/UTF8:0k:95 st:index 95","17:eng:VO - SDH:S_TEXT/UTF8:0k:91 st:index 91"]}
+18:56:10 abonnement {"mediaId":"_L5MzEV904WPtDJ"}
+18:56:10 media.subscribe → {"mediaId":"_L5MzEV904WPtDJ","subscribe":true}
+18:56:10 media.subscribe ← {"subscription":true}
+18:56:10 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_L5MzEV904WPtDJ"}
+18:56:10 media.subscribe ← {"subscription":true}
+18:56:11 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":0,"remainingTime":0,"percent":0,"mediaId":"_L5MzEV904WPtDJ"}}
+
+18:56:11 lecture {"t":0,"réserve":0,"depuis":6}
+18:56:11 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":0,"remainingTime":0,"percent":0,"mediaId":"_L5MzEV904WPtDJ"}}
+
+18:56:12 media.subscribe ← {"resourceInfo":{"context":"_L5MzEV904WPtDJ","resourceList":[{"type":"VDEC","portNumber":3},{"type":"ADEC","portNumber":1}],"mediaId":"_L5MzEV904WPtDJ"}}
+
+18:56:12 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":true,"startDate":-1,"rotation":0,"programInfo":[{"duration":372319,"numAudioTracks":4,"audioTrackInfo":[{"sampleRate":48,"channels":6,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":2,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1},{"sampleRate":48,"channels":2,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"H264","trackId":-1,"width":1920,"height":1080,"frameRate":24,"level":4,"profile":"high","adaptationSetId":-1,"orgCodec":"H264","periodStart":-1}],"numSubtitleTracks":4,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":2,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":3,"language":"en","type":"text","periodStart":0,"languageName":"English"}]}],"mediaId":"_L5MzEV904WPtDJ"}}
+
+18:56:12 choix text {"index":0,"service":true,"appli":true}
+18:56:12 media.setSubtitleEnable → {"mediaId":"_L5MzEV904WPtDJ","enable":false}
+18:56:12 vidéo chargée {"bridge":true,"mediaId":"_L5MzEV904WPtDJ","textTracks":0,"audioTracks":4,"src":".mkv"}
+18:56:12 media.setSubtitleEnable ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_L5MzEV904WPtDJ"}
+19:01:13 lecture {"t":300,"réserve":30,"depuis":308}
+19:02:25 media.subscribe ← {"serviceName":"com.webos.pipeline._L5MzEV904WPtDJ","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._L5MzEV904WPtDJ is not running."}
+19:03:40 chapitres ["0:Chapter 1","1094:Chapter 2","1661:Chapter 3","2461:Chapter 4","3327:Chapter 5","3677:End Credits"]
+19:03:40 redirection du serveur {"autreHote":true,"port":"9152","params":["token"],"expire":{},"longueur":98}
+19:03:40 pistes du fichier {"audio":2,"text":3,"dur":4082,"Mo":2008,"detail":["1:und:V_MPEG4/ISO/AVC:1920x1080:8493k","2:fre:VFF:A_AC3:6ch:256k","2:eng:VO:A_AC3:6ch:256k","17:fre:forced:VFF Forced:S_TEXT/UTF8:5 st:lus 5:index 5","17:fre:VFF:S_TEXT/UTF8:0k:673 st:index 673","17:eng:SDH:S_TEXT/UTF8:0k:903 st:index 903"]}
+19:03:40 media.unsubscribe → {"mediaId":"_L5MzEV904WPtDJ"}
+19:03:41 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_L5MzEV904WPtDJ"}
+19:03:41 abonnement {"mediaId":"_LCTFIV9pNPUgWa"}
+19:03:41 media.subscribe → {"mediaId":"_LCTFIV9pNPUgWa","subscribe":true}
+19:03:41 media.subscribe ← {"subscription":true}
+19:03:41 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_LCTFIV9pNPUgWa"}
+19:03:41 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":0,"remainingTime":0,"percent":0,"mediaId":"_LCTFIV9pNPUgWa"}}
+
+19:03:41 media.subscribe ← {"resourceInfo":{"context":"_LCTFIV9pNPUgWa","resourceList":[{"type":"VDEC","portNumber":3},{"type":"ADEC","portNumber":1}],"mediaId":"_LCTFIV9pNPUgWa"}}
+
+19:03:41 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_LCTFIV9pNPUgWa"}}
+
+19:03:42 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_LCTFIV9pNPUgWa"}}
+
+19:03:42 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":true,"startDate":-1,"rotation":0,"programInfo":[{"duration":4082176,"numAudioTracks":2,"audioTrackInfo":[{"sampleRate":48,"channels":6,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"H264","trackId":-1,"width":1920,"height":1080,"frameRate":23.9760246,"level":4,"profile":"high","adaptationSetId":-1,"orgCodec":"H264","periodStart":-1}],"numSubtitleTracks":3,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":2,"language":"en","type":"text","periodStart":0,"languageName":"English"}]}],"mediaId":"_LCTFIV9pNPUgWa"}}
+
+19:03:42 choix text {"index":0,"service":true,"appli":true}
+19:03:42 media.setSubtitleEnable → {"mediaId":"_LCTFIV9pNPUgWa","enable":false}
+19:03:42 vidéo chargée {"bridge":true,"mediaId":"_LCTFIV9pNPUgWa","textTracks":0,"audioTracks":2,"src":".mkv"}
+19:03:42 media.setSubtitleEnable ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_LCTFIV9pNPUgWa"}
+19:06:14 lecture {"t":152,"réserve":29,"depuis":155}
+19:11:16 lecture {"t":454,"réserve":29,"depuis":457}
+19:16:18 lecture {"t":756,"réserve":29,"depuis":759}
+19:21:20 lecture {"t":1058,"réserve":29,"depuis":1061}
+19:26:22 lecture {"t":1360,"réserve":29,"depuis":1363}
+19:31:24 lecture {"t":1662,"réserve":29,"depuis":1665}
+19:36:26 lecture {"t":1964,"réserve":29,"depuis":1967}
+19:39:46 flux interrompu {"t":2161,"réserve":29,"depuis":2166}
+20:33:54 lecture {"t":2161,"réserve":29,"depuis":5415}
+20:34:01 erreur lecture {"code":2,"msg":""}
+20:34:01 media.subscribe ← {"serviceName":"com.webos.pipeline._LCTFIV9pNPUgWa","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._LCTFIV9pNPUgWa is not running."}
+20:34:02 media.unsubscribe → {"mediaId":"_LCTFIV9pNPUgWa"}
+20:34:02 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_LCTFIV9pNPUgWa"}
+20:34:02 abonnement {"mediaId":"_0kOCnc9VXncgqV"}
+20:34:02 media.subscribe → {"mediaId":"_0kOCnc9VXncgqV","subscribe":true}
+20:34:02 media.subscribe ← {"subscription":true}
+20:34:02 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_0kOCnc9VXncgqV"}
+20:34:03 media.subscribe ← {"resourceInfo":{"context":"_0kOCnc9VXncgqV","resourceList":[{"type":"VDEC","portNumber":3},{"type":"ADEC","portNumber":1}],"mediaId":"_0kOCnc9VXncgqV"}}
+
+20:34:03 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":3,"remainingTime":3,"percent":30,"mediaId":"_0kOCnc9VXncgqV"}}
+
+20:34:03 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_0kOCnc9VXncgqV"}}
+
+20:34:03 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_0kOCnc9VXncgqV"}}
+
+20:34:03 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":true,"startDate":-1,"rotation":0,"programInfo":[{"duration":4082176,"numAudioTracks":2,"audioTrackInfo":[{"sampleRate":48,"channels":6,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"H264","trackId":-1,"width":1920,"height":1080,"frameRate":23.9760246,"level":4,"profile":"high","adaptationSetId":-1,"orgCodec":"H264","periodStart":-1}],"numSubtitleTracks":3,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":2,"language":"en","type":"text","periodStart":0,"languageName":"English"}]}],"mediaId":"_0kOCnc9VXncgqV"}}
+
+20:34:03 choix text {"index":0,"service":true,"appli":true}
+20:34:03 media.setSubtitleEnable → {"mediaId":"_0kOCnc9VXncgqV","enable":false}
+20:34:03 vidéo chargée {"bridge":true,"mediaId":"_0kOCnc9VXncgqV","textTracks":0,"audioTracks":2,"src":".mkv"}
+20:34:03 media.setSubtitleEnable ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_0kOCnc9VXncgqV"}
+20:34:03 attente {"t":2167,"dur":4082,"réserve":0,"depuis":1}
+20:38:12 flux interrompu {"t":2403,"réserve":30,"depuis":251}
+20:38:56 lecture {"t":2438,"réserve":29,"depuis":294}
+20:40:22 flux interrompu {"t":2520,"réserve":30,"depuis":380}
+20:43:02 flux interrompu {"t":2661,"réserve":30,"depuis":540}
+20:44:26 lecture {"t":2662,"réserve":29,"depuis":624}
+20:49:28 lecture {"t":2964,"réserve":29,"depuis":926}
+20:54:30 lecture {"t":3266,"réserve":29,"depuis":1228}
+20:59:32 lecture {"t":3568,"réserve":29,"depuis":1530}
+21:02:44 attente {"t":3749,"dur":4082,"réserve":39,"depuis":1722}
+21:02:49 media.subscribe ← {"serviceName":"com.webos.pipeline._0kOCnc9VXncgqV","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._0kOCnc9VXncgqV is not running."}
+21:03:30 redirection du serveur {"autreHote":true,"port":"9126","params":["token"],"expire":{},"longueur":98}
+21:03:30 pistes du fichier {"audio":3,"text":6,"dur":6564,"Mo":3707,"detail":["1:und:V_MPEG4/ISO/AVC:1920x802:9775k","2:fre:French (France):A_AC3:6ch:640k","2:fre:French (Canada):A_AC3:6ch:640k","2:eng:English:A_AC3:6ch:768k","17:fre:forced:French (France) Forced:S_TEXT/UTF8:0k:18 st:lus 18:index 18","17:fre:French (France):S_TEXT/UTF8:0k:1440 st:index 1440","17:fre:French (France) SDH:S_TEXT/UTF8:0k:1868 st:index 1868","17:fre:French (Canada):S_TEXT/UTF8:0k:1478 st:index 1478","17:fre:French (Canada) SDH:S_TEXT/UTF8:0k:2026 st:index 2026","17:eng:English SDH:S_TEXT/UTF8:0k:1985 st:index 1985"]}
+21:03:30 media.unsubscribe → {"mediaId":"_0kOCnc9VXncgqV"}
+21:03:30 media.unsubscribe ← {"errorCode":0,"returnValue":false,"errorText":"No Error","mediaId":"_0kOCnc9VXncgqV"}
+21:03:30 abonnement {"mediaId":"_0K2O88B3nOwob1"}
+21:03:30 media.subscribe → {"mediaId":"_0K2O88B3nOwob1","subscribe":true}
+21:03:30 media.subscribe ← {"subscription":true}
+21:03:30 media.subscribe ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_0K2O88B3nOwob1"}
+21:03:31 media.subscribe ← {"resourceInfo":{"context":"_0K2O88B3nOwob1","resourceList":[{"type":"VDEC","portNumber":3},{"type":"ADEC","portNumber":1}],"mediaId":"_0K2O88B3nOwob1"}}
+
+21:03:31 media.subscribe ← {"bufferRange":{"beginTime":0,"endTime":2,"remainingTime":2,"percent":20,"mediaId":"_0K2O88B3nOwob1"}}
+
+21:03:31 media.subscribe ← {"audioInfo":{"track":0,"dualMono":false,"mediaId":"_0K2O88B3nOwob1"}}
+
+21:03:31 media.subscribe ← {"audioInfo":{"track":0,"immersive":"none","mediaId":"_0K2O88B3nOwob1"}}
+
+21:03:31 media.subscribe ← {"sourceInfo":{"numPrograms":1,"container":"mkv","seekable":true,"trickable":true,"startDate":-1,"rotation":0,"programInfo":[{"duration":6563968,"numAudioTracks":3,"audioTrackInfo":[{"sampleRate":48,"channels":6,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"immersive":"none","periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"fr","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1},{"sampleRate":48,"channels":6,"language":"en","pid":-1,"ctag":-1,"audioType":0,"codec":"ac3","trackId":-1,"bitRate":0,"adaptationSetId":-1,"periodStart":-1,"depth":-1}],"numVideoTracks":1,"videoTrackInfo":[{"angleNumber":0,"ctag":-1,"pid":-1,"codec":"H264","trackId":-1,"width":1920,"height":802,"frameRate":24,"level":4,"profile":"high","adaptationSetId":-1,"orgCodec":"H264","periodStart":-1}],"numSubtitleTracks":6,"subtitleTrackInfo":[{"trackNum":0,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":1,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":2,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":3,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":4,"language":"fr","type":"text","periodStart":0,"languageName":"French"},{"trackNum":5,"language":"en","type":"text","periodStart":0,"languageName":"English"}]}],"mediaId":"_0K2O88B3nOwob1"}}
+
+21:03:31 choix text {"index":0,"service":true,"appli":true}
+21:03:31 media.setSubtitleEnable → {"mediaId":"_0K2O88B3nOwob1","enable":false}
+21:03:31 vidéo chargée {"bridge":true,"mediaId":"_0K2O88B3nOwob1","textTracks":0,"audioTracks":3,"src":".mkv"}
+21:03:31 media.setSubtitleEnable ← {"errorCode":0,"returnValue":true,"errorText":"No Error","mediaId":"_0K2O88B3nOwob1"}
+21:04:34 lecture {"t":62,"réserve":29,"depuis":66}
+21:09:34 lecture {"t":362,"réserve":29,"depuis":366}
+21:14:36 lecture {"t":664,"réserve":29,"depuis":668}
+21:19:38 lecture {"t":966,"réserve":30,"depuis":970}
+21:24:40 lecture {"t":1268,"réserve":29,"depuis":1272}
+21:29:42 lecture {"t":1570,"réserve":29,"depuis":1574}
+21:34:42 lecture {"t":1870,"réserve":29,"depuis":1874}
+21:39:44 lecture {"t":2172,"réserve":30,"depuis":2176}
+21:44:44 lecture {"t":2472,"réserve":29,"depuis":2476}
+21:45:53 media.subscribe ← {"serviceName":"com.webos.pipeline._0K2O88B3nOwob1","returnValue":false,"errorCode":-1,"errorText":"com.webos.pipeline._0K2O88B3nOwob1 is not running."}
+===== lgmyeh2p5l 1.21.8 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+14:43:35 reprendre : série {"sn":"|FR| The Walking Dead (2010)","ep":"|FR| The Walking Dead (2010) · S3 É8 · Une vie de souffrance","fini":true,"p":0,"d":0,"dernier":false,"episodes":177,"retirée":false}
+14:43:36 reprendre : série {"sn":"|FR| Moi, quand je me réincarne en Slime (2018)","ep":"|FR| Moi, quand je me réincarne en Slime (2018) · S3 É6","fini":false,"p":623,"d":1470,"dernier":false,"episodes":97,"retirée":false}
+===== arcmyeh2wrj koalarcade-tv 1.4.1 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+14:43:45 ouverture
+14:43:46 place : 6 Mo sur 150, protégé false, sûr true
+14:43:49 stockage : /media/internal/koalarcade, 3376 Mo libres, 50 jeux ; /media/internal/koalarcade ok, /media/developer/temp/koalarcade ENOENT, /media/cryptofs/apps/usr/palm/koalarcade ENOENT, /media/developer/apps/usr/palm/services/com.koala.arcade.service/koalarcade ok, /tmp/koalarcade ok
+14:43:49 50 boîtes prêtes en 3797 ms, dont 0 dessinées
+14:43:53 puce Mali-G510, 50 jeux
+14:43:54 cinématique gba prête
+14:43:54 cinématique gbc prête
+14:43:55 cinématique gb prête
+14:43:59 niveau 0 : 16.7 ms par image, 95 % sous 66.6, pire 183, ratées 19 ; calcul 7.6 ms, pire 41
+14:44:01 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 83, ratées 3 ; calcul 3.5 ms, pire 7
+14:44:03 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 2.7 ms, pire 8
+14:44:04 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 83, ratées 1 ; calcul 3.0 ms, pire 9
+14:44:06 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 100, ratées 3 ; calcul 3.1 ms, pire 7
+14:44:09 niveau 0 : 16.7 ms par image, 95 % sous 16.8, pire 83, ratées 1 ; calcul 2.8 ms, pire 8
+14:44:33 lancement gba
+14:44:33 niveau 0 : 16.7 ms par image, 95 % sous 66.7, pire 117, ratées 10 ; calcul 7.5 ms, pire 296
+14:44:36 niveau 0 : 16.7 ms par image, 95 % sous 50.1, pire 117, ratées 38 ; calcul 5.0 ms, pire 32
+14:44:36 cinématique : 109 images, 96 en retard
+14:44:37 jeu prêt gba en 1119 ms, pile 0, reprise false
+14:44:41 partie gba {"s":4,"retards":6,"rapide":0,"recul":0,"film":{"n":7,"max":124,"cher":2.25,"arret":false,"s":2},"rendu":"net","codes":0,"son":{"coupures":1,"sauts":0,"vides":0,"avance":100,"dispo":0,"vitesse":1.0002,"fil":true,"taux":48000,"latence":144,"ips":59.73,"per":16.7},"calcul":4.24,"change":true}
+14:44:43 envoi envoye
+14:44:43 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 150, ratées 4 ; calcul 4.7 ms, pire 156
+14:44:45 lancement gba
+14:44:45 niveau 1 : 16.7 ms par image, 95 % sous 33.3, pire 100, ratées 7 ; calcul 4.1 ms, pire 19
+14:44:47 niveau 1 : 16.7 ms par image, 95 % sous 49.9, pire 67, ratées 21 ; calcul 6.9 ms, pire 23
+14:44:48 cinématique : 167 images, 0 en retard, une sur deux
+14:44:49 jeu prêt gba en 757 ms, pile 8192, reprise true
+14:44:59 partie gba {"s":11,"retards":0,"rapide":0,"recul":0,"film":{"n":37,"max":124,"cher":1.05,"arret":false,"s":9},"rendu":"net","codes":0,"son":{"coupures":0,"sauts":0,"vides":0,"avance":80,"dispo":0,"vitesse":1.0016,"fil":true,"taux":48000,"latence":144,"ips":59.73,"per":16.7},"calcul":2.82,"change":false}
+14:45:00 envoi a jour
+14:45:00 niveau 2 : 16.7 ms par image, 95 % sous 50.0, pire 183, ratées 11 ; calcul 4.5 ms, pire 82
+14:45:02 niveau 2 : 16.7 ms par image, 95 % sous 16.7, pire 83, ratées 1 ; calcul 2.4 ms, pire 5
+14:45:03 lancement gbc
+14:45:04 niveau 2 : 16.7 ms par image, 95 % sous 16.8, pire 83, ratées 1 ; calcul 3.9 ms, pire 112
+14:45:05 niveau 2 : 16.7 ms par image, 95 % sous 16.7, pire 17, ratées 0 ; calcul 1.6 ms, pire 5
+14:45:07 jeu prêt gbc en 384 ms, pile 0, reprise false
+14:45:09 partie gbc {"s":2,"retards":0,"rapide":0,"recul":0,"film":{"n":1,"max":240,"cher":12.9,"arret":false,"s":0},"rendu":"net","codes":0,"son":{"coupures":0,"sauts":0,"vides":0,"avance":80,"dispo":0,"vitesse":1.0003,"fil":true,"taux":48000,"latence":144,"ips":59.73,"per":16.67},"calcul":2.54,"change":true}
+14:45:09 envoi envoye
+14:45:10 niveau 2 : 16.7 ms par image, 95 % sous 16.8, pire 167, ratées 3 ; calcul 4.0 ms, pire 82
+14:45:11 niveau 2 : 16.7 ms par image, 95 % sous 16.8, pire 83, ratées 2 ; calcul 3.1 ms, pire 11
+14:45:12 lancement gb
+14:45:13 niveau 2 : 16.7 ms par image, 95 % sous 16.8, pire 150, ratées 2 ; calcul 2.6 ms, pire 33
+14:45:14 niveau 2 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 1.3 ms, pire 3
+14:45:15 jeu prêt gb en 344 ms, pile 0, reprise false
+14:45:17 partie gb {"s":2,"retards":0,"rapide":0,"recul":0,"film":{"n":1,"max":240,"cher":18.2,"arret":false,"s":1},"rendu":"net","codes":0,"son":{"coupures":0,"sauts":0,"vides":0,"avance":80,"dispo":0,"vitesse":1.0005,"fil":true,"taux":48000,"latence":144,"ips":59.73,"per":16.67},"calcul":2.37,"change":false}
+14:45:17 envoi rien
+14:45:18 niveau 2 : 16.7 ms par image, 95 % sous 16.7, pire 150, ratées 3 ; calcul 2.3 ms, pire 77
+14:48:17 écran quitté (blur) : bouton inconnu
+===== arcmyej8w6e koalarcade-tv 1.4.3 Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.207 Safari/537.36 WebAppManager
+15:44:23 ouverture
+15:44:23 place : 6 Mo sur 150, protégé false, sûr true
+15:44:25 stockage : /media/internal/koalarcade, 3383 Mo libres, 50 jeux ; /media/internal/koalarcade ok, /media/developer/temp/koalarcade ENOENT, /media/cryptofs/apps/usr/palm/koalarcade ENOENT, /media/developer/apps/usr/palm/services/com.koala.arcade.service/koalarcade ok, /tmp/koalarcade ok
+15:44:26 50 boîtes prêtes en 2366 ms, dont 0 dessinées
+15:44:28 puce Mali-G510, 50 jeux
+15:44:33 niveau 0 : 16.7 ms par image, 95 % sous 100.1, pire 133, ratées 17 ; calcul 7.3 ms, pire 75
+15:44:35 niveau 0 : 16.7 ms par image, 95 % sous 16.7, pire 67, ratées 1 ; calcul 4.6 ms, pire 10
+15:44:37 niveau 0 : 16.7 ms par image, 95 % sous 33.4, pire 67, ratées 6 ; calcul 4.5 ms, pire 29
+15:44:42 niveau 0 : 16.7 ms par image, 95 % sous 33.4, pire 150, ratées 12 ; calcul 7.5 ms, pire 67
+15:44:44 niveau 1 : 16.7 ms par image, 95 % sous 33.3, pire 83, ratées 5 ; calcul 4.1 ms, pire 11
+15:44:46 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 100, ratées 1 ; calcul 3.6 ms, pire 9
+15:44:47 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 133, ratées 2 ; calcul 3.8 ms, pire 14
+15:44:49 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 17, ratées 0 ; calcul 2.7 ms, pire 7
+15:44:52 cinématiques prêtes : gbc 80, gb 14, gba 14
+15:44:57 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 150, ratées 3 ; calcul 4.2 ms, pire 12
+15:44:59 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 83, ratées 2 ; calcul 2.5 ms, pire 5
+15:45:02 niveau 1 : 16.7 ms par image, 95 % sous 16.8, pire 83, ratées 3 ; calcul 3.2 ms, pire 65
+15:45:05 cinématiques prêtes : gba 80, gb 14, gbc 14
+15:48:01 écran quitté (blur) : bouton inconnu

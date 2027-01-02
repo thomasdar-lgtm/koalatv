@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.koala.tv.CastTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-02T15:04:31" hostname="runnervmtxfie" time="7.3">
+  <properties/>
+  <testcase name="dlnaFlow" classname="com.koala.tv.CastTest" time="3.485"/>
+  <testcase name="remoteScreen" classname="com.koala.tv.CastTest" time="3.782"/>
+  <testcase name="liveUrls" classname="com.koala.tv.CastTest" time="0.033"/>
+  <system-out><![CDATA[commandes : [Stop, SetAVTransportURI, Play, GetTransportInfo, Seek]
+télécommande : position 12:34
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

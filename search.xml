@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.koala.tv.SearchTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-02T15:05:13" hostname="runnervmtxfie" time="0.113">
+  <properties/>
+  <testcase name="titleCore" classname="com.koala.tv.SearchTest" time="0.023"/>
+  <testcase name="singleLetterFindsH" classname="com.koala.tv.SearchTest" time="0.054"/>
+  <testcase name="watchedHistory" classname="com.koala.tv.SearchTest" time="0.036"/>
+  <system-out><![CDATA[premiers résultats : [|FR-4K DV| H (1998), |FR| Hawaii 1900, |FR| Hawaii 1901, |FR| Hawaii 1902]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
